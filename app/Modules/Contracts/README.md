@@ -39,3 +39,17 @@ No se borran contratos/coberturas desde la interfaz. Una cobertura con planes co
 ## Dónde cambiar
 
 Configuration: campos, pestañas, columnas, relaciones y permisos. Actions/SaveContract y SaveCoverage: reglas y persistencia. Queries/ContractQuery: alcance. Queries/Compliance: cómputo por servicio completado. UI: tabla, editor y panel de equipos. `public/css/pages/contracts.css`: presentación del resumen y agenda.
+
+## Actualización 11.65.0: contratos desde la carpeta de datos
+
+La actualización prepara `D` (Contratos) y `DB` (Equipos Asociados a Contrato) desde la ruta de `data/configuracion.ini`. Para repetir la preparación usa `data/PrepararContratos.cmd`. Admin → Gestión de datos → Carga de datos → Cargar contratos y equipos envía la importación a la cola `data-imports`.
+
+Se importan número y nombre originales; el cliente se resuelve por su ID de origen en A. Los contratos nuevos quedan inactivos para revisión. No se deducen fechas de `duration`, `duration_days` o del cronograma: esos valores se conservan cifrados junto con el registro original. Si falta número o nombre, se rechaza el registro en lugar de inventarlo. Un número ocupado se reporta como conflicto, sin fusionar por nombre o número.
+
+DB se conserva en `contract_equipment_sources`, separado de `contract_equipment_coverages`: una asociación no acredita vigencia contractual. Activa el contrato revisado y abre Equipos y cumplimiento. En cada equipo importado pulsa Definir cobertura de este equipo, confirma sus meses y guarda; después crea su plan con frecuencia y compromiso propios. No se crean visitas durante la importación. Si cambia el origen, el paquete repetido no sobrescribe datos locales. Una referencia antes ausente puede resolverse al repetir el mismo paquete después de importar su padre.
+
+El resumen de Gestión de datos muestra cantidades actuales: equipos sin cliente/institución, contratos inactivos, asociaciones sin padres, asociaciones por cubrir y coberturas sin plan. No confunde registros preparados con registros importados. Los resultados de cada carga conservan ACK, estado y errores descargables. La carga de contratos requiere tanto gestión de datos como gestión de contratos; el worker vuelve a verificar permisos.
+
+Si una correspondencia antigua de Equipos Asociados a Contrato apunta directamente a `contract_equipment_coverages`, cámbiala explícitamente a `contract_equipment_sources` y repite PrepararContratos. No se sobrescriben correspondencias personalizadas. Nombres equivalentes con destinos contradictorios se rechazan.
+
+Pendiente de validar con datos reales: tabla maestra de contactos (R/X son asociaciones), fechas/unidades del cronograma AC, documentos y otros adaptadores. Update destructivo, Erase y Seed siguen deshabilitados; esta carga inicial no borra datos. El calendario, la frecuencia por equipo y el cumplimiento al completar servicios ya existían y se conservan.

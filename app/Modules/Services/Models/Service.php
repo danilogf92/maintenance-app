@@ -14,6 +14,9 @@ class Service extends Model
         return ['service_date' => 'date'];
     }
 
+    public function components() { return $this->hasMany(ServiceComponent::class); }
+    public function recommendationEntries() { return $this->hasMany(ServiceRecommendation::class); }
+
     public function fieldEngineer() { return $this->belongsTo(\App\Modules\FieldEngineers\Models\FieldEngineer::class); }
     public function ninoxImport() { return $this->hasOne(NinoxServiceImport::class); }
     public function documents() { return $this->hasMany(ServiceDocument::class); }

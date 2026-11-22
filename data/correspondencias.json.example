@@ -13,5 +13,9 @@
   "Marca": "brands",
   "Contactos": "contacts",
   "Centro Asociado": "equipment_institution_histories",
-  "Clientes Asociados": "equipment_client_histories"
+  "Clientes Asociados": "equipment_client_histories",
+  "Equipos Asociados a Contrato": "contract_equipment_sources",
+  "Actividades / hallazgos": "activities",
+  "Componentes del Equipo En Bitácora": "service_components",
+  "Recomendaciones": "service_recommendations"
 }

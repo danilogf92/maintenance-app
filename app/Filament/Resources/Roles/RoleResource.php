@@ -48,12 +48,17 @@ class RoleResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([TextInput::make('name')->label('Nombre')->required()->unique(ignoreRecord: true)->maxLength(255), Select::make('permissions')->label('Permisos')->relationship('permissions', 'name')->multiple()->preload()->searchable()]);
+        return $schema->components([\Filament\Schemas\Components\Section::make('Perfil de acceso')
+            ->description('Los permisos del rol se aplican a todos sus integrantes.')->icon('heroicon-o-shield-check')
+            ->schema([TextInput::make('name')->label('Nombre')->required()->unique(ignoreRecord: true)->maxLength(255),
+                Select::make('permissions')->label('Permisos')->relationship('permissions', 'name')->multiple()->preload()->searchable()
+                    ->helperText('Busca y selecciona las acciones que podrá realizar este perfil.')])->columnSpanFull()]);
     }
 
     public static function table(Table $table): Table
     {
-        return $table->columns([TextColumn::make('name')->label('Nombre'), TextColumn::make('permissions.name')->label('Permisos')->badge()])->recordActions([EditAction::make()]);
+        return $table->columns([TextColumn::make('name')->label('Rol')->searchable()->sortable(),
+            TextColumn::make('permissions_count')->label('Permisos asignados')->counts('permissions')->suffix(' permisos')])->recordActions([EditAction::make()]);
     }
 
     public static function getPages(): array

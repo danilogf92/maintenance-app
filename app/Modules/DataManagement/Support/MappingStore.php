@@ -12,10 +12,16 @@ class MappingStore
         try { $data = json_decode(file_get_contents($path), true, 32, JSON_THROW_ON_ERROR); }
         catch (\Throwable) { $this->invalid('No se pudo leer data/correspondencias.json.'); }
         if (!is_array($data) || array_is_list($data) && $data !== []) { $this->invalid('El archivo debe contener un objeto de correspondencias.'); }
+        $normalizedTargets = [];
         foreach ($data as $name => $target) {
             if (!is_string($name) || mb_strlen($name) > 255 || !is_string($target) || !preg_match('/^[a-z][a-z0-9_]{0,100}$/', $target)) {
                 $this->invalid('El archivo contiene una correspondencia inválida.');
             }
+            $normalized = SourceName::normalize($name);
+            if (isset($normalizedTargets[$normalized]) && $normalizedTargets[$normalized] !== $target) {
+                $this->invalid('Hay correspondencias contradictorias para una misma tabla de origen. Revisa espacios, tildes y guiones.');
+            }
+            $normalizedTargets[$normalized] = $target;
         }
         return $data;
     }

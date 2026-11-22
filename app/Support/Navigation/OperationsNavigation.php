@@ -14,7 +14,8 @@ class OperationsNavigation
             if ($allowed) {
                 $items[$key] = ['label' => $label, 'icon' => $icon,
                     'url' => $url ?? route('operations.'.$key),
-                    'active' => request()->routeIs('operations.'.$key)];
+                    'active' => request()->routeIs('operations.'.$key)
+                        || ($key === 'maintenance_protocols' && request()->routeIs('operations.protocol-sheet'))];
             }
         };
         foreach (\App\Modules\Workflow\Configuration\Modules::all() as $key => $definition) {

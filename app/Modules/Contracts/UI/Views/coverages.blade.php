@@ -3,6 +3,7 @@
  <p class="record-editor-hint">Una visita cuenta una vez cuando su ticket tiene un servicio completado. Se muestran los planes que puedes consultar.</p>
  @if($notice)<p class="planning-notice" role="status">{{ $notice }}</p>@endif
  <x-record-editor.validation-summary />
+ @include('contracts::imported-equipment')
  <div class="contract-summary"><span><strong>{{ $coverages->count() }}</strong> equipos</span><span><strong>{{ $coverages->sum('committed') }}</strong> comprometidas</span><span><strong>{{ $coverages->sum('completed') }}</strong> cumplidas</span><span><strong>{{ $coverages->sum('overdue') }}</strong> vencidas programadas</span></div>
  @if($canManage && $contract->active)<button class="planning-button" type="button" wire:click="create"><x-ui.icon name="plus" />Añadir equipo</button>@endif
  @if($showForm)

@@ -22,7 +22,7 @@ class ImportEquipmentHistoryPackage implements ShouldQueue
         if ($run->finished_at) { return; }
         $actor = User::find($run->requested_by);
         if (!$actor || !$actor->canAccessPanel(Filament::getPanel('admin')) || !$actor->can('data_management.manage')) { $this->failed(null); return; }
-        $run->update(['status' => 'processing']);
+        $run->update(['status' => 'processing', 'started_at' => now()]);
         try {
             $snapshot = $reader->rows($reader->read('data-management/imports/'.$run->id));
             DB::transaction(function () use ($snapshot, $importer, $resolver, $run) {

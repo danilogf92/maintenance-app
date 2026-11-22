@@ -22,7 +22,8 @@
             title="Configurar vista" aria-label="Configurar vista"><x-ui.icon name="table" /></button>
         <div class="ops-quick-search">{{ $search }}</div>
     </div>
-    <div class="ops-view-nav">
+    @isset($actions)<div class="ops-context-actions">{{ $actions }}</div>@endisset
+    <div class="ops-view-nav" aria-label="Navegación de registros">
         <button type="button" class="ops-record-print" title="Imprimir" aria-label="Imprimir" @click="window.print()"><x-ui.icon name="printer" /></button>
         @isset($delete){{ $delete }}@endisset
         @isset($create){{ $create }}@endisset

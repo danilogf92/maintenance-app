@@ -1,2 +1,4 @@
-<label class="record-editor-field {{ $width === 'full' ? 'record-editor-field-full' : '' }}"><span>{{ $definition['label'] }}</span>
-<input type="text" id="protocol-field-{{ $field }}" value="{{ $this->$field }}" readonly aria-readonly="true"></label>
+<div class="record-editor-field {{ $width === 'full' ? 'record-editor-field-full' : '' }}">
+    <span id="protocol-label-{{ $field }}">{{ $definition['label'] }}</span>
+    <div class="protocol-read-value" id="protocol-field-{{ $field }}" aria-labelledby="protocol-label-{{ $field }}">{{ $this->$field !== '' ? $this->$field : 'Sin dato recibido' }}</div>
+</div>

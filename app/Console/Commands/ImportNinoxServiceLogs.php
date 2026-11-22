@@ -25,7 +25,9 @@ class ImportNinoxServiceLogs extends Command
         $roots = array_filter([$this->option('files-root'), storage_path('app/private/ninox-inbox'), $base]);
         $result = app(ImportServiceLogs::class)->execute($records, $map, $roots);
         $this->table(['Resultado', 'Cantidad'], collect($result)->map(fn ($v, $k) => [$k, $v])->values()->all());
-        file_put_contents(storage_path('app/private/ninox-service-import-summary.json'), json_encode(['finished_at' => now()->toIso8601String(), ...$result], JSON_PRETTY_PRINT));
+        if (!\Illuminate\Support\Facades\Storage::disk('local')->put('ninox-service-import-summary.json', json_encode(['finished_at' => now()->toIso8601String(), ...$result], JSON_PRETTY_PRINT))) {
+            throw new \RuntimeException('No se pudo guardar el resumen privado de servicios.');
+        }
         $this->info('Consulta Servicios → Detalles. Las relaciones pendientes no se asignan automáticamente.');
         return $result['conflicts'] || $result['invalid'] ? self::FAILURE : self::SUCCESS;
     }

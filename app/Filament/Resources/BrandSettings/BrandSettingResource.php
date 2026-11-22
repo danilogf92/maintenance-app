@@ -9,6 +9,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 
 class BrandSettingResource extends Resource
@@ -56,7 +57,8 @@ class BrandSettingResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table->columns([TextColumn::make('name')->label('Nombre')])->recordActions([EditAction::make()]);
+        return $table->columns([ImageColumn::make('logo_path')->label('Logo')->disk('public')->height(40),
+            TextColumn::make('name')->label('Nombre de la plataforma')])->recordActions([EditAction::make()]);
     }
 
     public static function getPages(): array

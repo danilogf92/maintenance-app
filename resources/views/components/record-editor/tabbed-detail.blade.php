@@ -33,6 +33,7 @@
   </nav>
   <div class="record-editor-content" x-show="!isRelationTab()">
    <x-record-editor.validation-summary />
+   @if(!empty($editorHintView))@include($editorHintView)@endif
    @error('lock_version')<button type="button" wire:click="cancel" class="record-editor-hint">Descartar cambios y cerrar</button>@enderror
    @if($code)<p class="record-editor-hint" style="margin-bottom:16px">Código: {{ $code }}</p>@endif
    @if(!$editingId && !empty($editorHint))<p class="record-editor-hint" style="margin-bottom:16px">{{ $editorHint }}</p>@endif

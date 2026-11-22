@@ -11,6 +11,7 @@ class ServiceModule
     public static function register(): void
     {
         view()->addNamespace('services', __DIR__.'/UI/Views');
+        Livewire::component('service-source-details', \App\Modules\Services\UI\ServiceDetailsPanel::class);
         Livewire::component('services-page', ServicePage::class);
         Livewire::component('service-related-activities', RelatedActivities::class);
         Livewire::component('service-related-reports', RelatedReports::class);

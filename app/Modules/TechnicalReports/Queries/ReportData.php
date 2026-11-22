@@ -29,6 +29,8 @@ class ReportData
             return ['description' => $activity->description, 'result' => $activity->result ?? '', 'photos' => $photos];
         })->all();
 
+        $detailData = app(ServiceDetailData::class);
+        $components = $detailData->components($service->id, $size);
         $equipmentData = $equipment->only(['code', 'name', 'brand', 'model', 'serial', 'location', 'status']);
         $equipmentData['brand'] = $equipment->brandRecord?->name ?? $equipment->brand;
         $equipmentData['model'] = $equipment->modelRecord?->name ?? $equipment->model;
@@ -42,7 +44,7 @@ class ReportData
             'institution' => $equipment->institution->only(['name', 'city', 'contact_email', 'contact_phone']),
             'client' => $equipment->client->only(['name', 'tax_id', 'address', 'email', 'phone']),
             'equipment' => $equipmentData,
-            'technician' => ['name' => $service->technician->name], 'activities' => $rows, 'components' => [], 'parts' => [],
-            'recommendations' => array_values(array_filter(preg_split('/\R/', $service->recommendations ?? ''), fn ($text) => trim($text) !== ''))];
+            'technician' => ['name' => $service->technician->name], 'activities' => $rows, 'components' => $components, 'parts' => [],
+            'recommendations' => [...array_values(array_filter(preg_split('/\R/', $service->recommendations ?? ''), fn ($text) => trim($text) !== '')), ...$detailData->recommendations($service->id)]];
     }
 }

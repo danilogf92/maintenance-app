@@ -22,7 +22,7 @@ class ImportCatalogPackage implements ShouldQueue
         if (!$actor || !$actor->canAccessPanel(Filament::getPanel('admin')) || !$actor->can('data_management.manage')) {
             $this->failed(null); return;
         }
-        $run->update(['status' => 'processing']);
+        $run->update(['status' => 'processing', 'started_at' => now()]);
         try {
             $rows = $reader->rows($reader->read('data-management/imports/'.$run->id));
             DB::transaction(function () use ($run, $rows, $importer) {
@@ -41,8 +41,11 @@ class ImportCatalogPackage implements ShouldQueue
                     }
                     $summary[$entity] = $counts;
                 }
-                $issues[] = ['severity' => 'warning', 'code' => 'equipment_histories_pending', 'entity' => 'equipment',
-                    'message' => 'Faltan los historiales que identifican el cliente y centro actuales de cada equipo. No se han modificado esos vínculos.'];
+                $pendingEquipment = DB::table('equipment')->where(fn ($query) => $query->whereNull('client_id')->orWhereNull('institution_id'))->count();
+                if ($pendingEquipment > 0) {
+                    $issues[] = ['severity' => 'warning', 'code' => 'equipment_histories_pending', 'entity' => 'equipment',
+                        'message' => 'Hay '.$pendingEquipment.' equipos con cliente o institución pendientes. Revisa los historiales y sus resultados; esta carga no modifica esos vínculos.'];
+                }
                 $locked->update(['summary' => $summary, 'issues' => $issues, 'finished_at' => now(),
                     'status' => $issues ? 'completed_with_observations' : 'completed']);
             });

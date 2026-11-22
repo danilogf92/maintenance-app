@@ -7,7 +7,7 @@ use Filament\Actions\EditAction;
 use App\Support\Forms\HexColor;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ColorColumn;
 use Filament\Tables\Table;
 
 class UiColorResource extends Resource
@@ -60,10 +60,10 @@ class UiColorResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->columns([
-            TextColumn::make('primary')->label('Primario'),
-            TextColumn::make('success')->label('Éxito'),
-            TextColumn::make('danger')->label('Peligro'),
-            TextColumn::make('secondary')->label('Secundario'),
+            ColorColumn::make('primary')->label('Primario'),
+            ColorColumn::make('success')->label('Éxito'),
+            ColorColumn::make('danger')->label('Peligro'),
+            ColorColumn::make('secondary')->label('Secundario'),
         ])->recordActions([EditAction::make()]);
     }
 

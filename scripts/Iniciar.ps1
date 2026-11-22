@@ -9,6 +9,7 @@ Write-Host 'Paso 1: limpieza opcional de recursos huerfanos ANTES del arranque.'
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Limpiar-Huerfanos.ps1')
 if ($LASTEXITCODE -ne 0) { throw 'La limpieza fallo.' }
 if (-not (Test-Path '.env')) { Copy-Item '.env.example' '.env' }
+& (Join-Path $PSScriptRoot '../data/ConectarOrigen.ps1')
 foreach ($port in @(8611,3611,8610)) {
     $listeners = @(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
     if ($listeners.Count -gt 0) {

@@ -59,6 +59,7 @@
 /docker/mysql-data/
 /docker/mariadb-data/
 /docker/volumes/
+/docker/data-source.mount.yaml
 
 # Temporales, registros y caché de pruebas
 *.log

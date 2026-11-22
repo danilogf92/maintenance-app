@@ -16,6 +16,7 @@ class Tabs
             'ninox' => ['label' => 'Detalles', 'icon' => 'file-text', 'sections' => [], 'view' => 'services::ninox'],
             'protocols' => ['label' => 'Protocolos', 'icon' => 'activity', 'relation' => 'maintenance_protocols'],
             'activities' => ['label' => 'Actividades', 'icon' => 'activity', 'relation' => 'activities'],
+            'source_details' => ['label' => 'Componentes y recomendaciones', 'icon' => 'file-text', 'relation' => 'source_details'],
             'reports' => ['label' => 'Informes', 'icon' => 'file-text', 'relation' => 'technical_reports'],
         ];
     }

@@ -4,6 +4,7 @@
  'editorRelations' => [
   'maintenance_protocols' => ['component' => 'service-protocols', 'key' => 'serviceId', 'allowed' => \App\Modules\MaintenanceProtocols\Configuration\Permissions::allows()],
   'activities' => ['component' => 'service-related-activities', 'key' => 'serviceId', 'allowed' => \App\Modules\Workflow\Configuration\Permissions::allows('activities')],
+  'source_details' => ['component' => 'service-source-details', 'key' => 'serviceId', 'allowed' => \App\Modules\Workflow\Configuration\Permissions::allows('services')],
   'technical_reports' => ['component' => 'service-related-reports', 'key' => 'serviceId', 'allowed' => \App\Modules\Workflow\Configuration\Permissions::allows('technical_reports')],
  ],
  'editorDraftMessage' => 'Completa el ticket y los datos del servicio para guardar y consultar sus registros relacionados.',

@@ -67,6 +67,19 @@ class Coverages extends Component
         $this->resetValidation();
     }
 
+    public function prepareImportedCoverage(int $id): void
+    {
+        Permissions::authorize('manage');
+        $contract = ContractQuery::scoped()->findOrFail($this->contractId);
+        abort_unless($contract->active, 422);
+        $source = app(\App\Modules\Contracts\Queries\ImportedEquipment::class)->forContract($contract->id)->firstWhere('id', $id);
+        abort_unless($source && $source->equipment_id, 404);
+        abort_if($contract->coverages()->where('equipment_id', $source->equipment_id)->exists(), 422);
+        $this->create();
+        $this->equipment_id = (string) $source->equipment_id;
+        $this->notice = 'Equipo seleccionado. Confirma sus meses de cobertura; no se han creado visitas.';
+    }
+
     public function cancel(): void
     {
         $this->showForm = false;
@@ -85,8 +98,9 @@ class Coverages extends Component
     {
         $contract = ContractQuery::scoped()->findOrFail($this->contractId);
         $coverages = app(Compliance::class)->forContract($this->contractId);
+        $importedEquipment = app(\App\Modules\Contracts\Queries\ImportedEquipment::class)->forContract($this->contractId);
         $equipmentOptions = $this->showForm ? TicketOptions::equipment($this->equipmentSearch, $this->equipment_id) : [];
 
-        return view('contracts::coverages', compact('contract', 'coverages', 'equipmentOptions') + ['canManage' => Permissions::allows('manage')]);
+        return view('contracts::coverages', compact('contract', 'coverages', 'equipmentOptions', 'importedEquipment') + ['canManage' => Permissions::allows('manage')]);
     }
 }

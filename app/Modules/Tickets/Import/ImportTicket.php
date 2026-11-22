@@ -12,7 +12,7 @@ class ImportTicket
             $import=NinoxTicketImport::where($identity)->lockForUpdate()->first();
             if ($import) { return $import->source_hash===$hash && $import->ticket()->exists() ? 'existing' : 'conflicts'; }
             if (Ticket::where('code',$source['ticket_code'])->exists()) { return 'conflicts'; }
-            $ticket=Ticket::create(['code'=>$source['ticket_code'],'subject'=>$source['report_client'] ?: $source['ticket_code'],
+            $ticket=Ticket::create(['code'=>$source['ticket_code'],'subject'=>($source['report_client'] ?? '') ?: $source['ticket_code'],
                 'description'=>$source['technical_info'] ?? null,'equipment_id'=>null,'technician_id'=>null,
                 'opened_at'=>$source['ticket_date'].' 00:00:00','priority'=>'unknown','status'=>'historical','origin'=>'legacy',
                 'ninox_status'=>$source['status']]);

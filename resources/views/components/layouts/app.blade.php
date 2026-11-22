@@ -29,6 +29,10 @@
 <link rel="stylesheet" href="{{ asset('css/pages/planning-calendar.css') }}?v=11.61.0">
 <link rel="stylesheet" href="{{ asset('css/pages/operations-identity.css') }}?v=11.61.0">
 <link rel="stylesheet" href="{{ asset('css/pages/contracts.css') }}?v=11.61.0">
+<link rel="stylesheet" href="{{ asset('css/pages/operations-workspace.css') }}?v=11.69.0">
+@if(request()->routeIs('operations.maintenance_protocols', 'operations.protocol-sheet'))
+<link rel="stylesheet" href="{{ asset('css/pages/maintenance-protocols.css') }}?v=11.69.0">
+@endif
 @livewireStyles
  <x-layouts.favicon />
 </head>

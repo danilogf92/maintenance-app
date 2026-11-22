@@ -17,3 +17,6 @@ public/hot
 storage
 .maintenance-updates
 backups
+
+data/source
+docker/data-source.mount.yaml

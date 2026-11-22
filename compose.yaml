@@ -1,6 +1,9 @@
 name: maintenance-training-base
 services:
   app:
+    extends:
+      file: ./docker/data-source.mount.yaml
+      service: source
     build: .
     image: maintenance-training-php:local
     restart: unless-stopped
@@ -39,11 +42,14 @@ services:
       mariadb:
         condition: service_healthy
   data-worker:
+    extends:
+      file: ./docker/data-source.mount.yaml
+      service: source
     user: "www-data"
     image: maintenance-training-php:local
     restart: unless-stopped
-    command: ["php", "artisan", "queue:work", "database", "--queue=data-imports", "--sleep=2", "--tries=1", "--timeout=210", "--max-time=3600", "--memory=384"]
-    stop_grace_period: 240s
+    command: ["php", "artisan", "queue:work", "database", "--queue=data-imports", "--sleep=2", "--tries=1", "--timeout=900", "--max-time=3600", "--memory=512"]
+    stop_grace_period: 960s
     volumes:
       - .:/var/www/html
       - vendor:/var/www/html/vendor

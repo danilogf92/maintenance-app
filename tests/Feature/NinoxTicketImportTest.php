@@ -30,25 +30,25 @@ class NinoxTicketImportTest extends TestCase
     }
     public function test_services_link_both_ways_and_repeated_import_preserves_versions(): void
     {
-        $this->assertSame(0,Artisan::call('ninox:import-service-logs'));$this->import();
+        $this->assertSame(0,Artisan::call('ninox:import-service-logs'),Artisan::output());$this->import();
         $this->assertSame(366,Service::whereNotNull('ticket_id')->count());$this->assertSame(3,Service::whereNull('ticket_id')->count());
         $versions=Service::pluck('lock_version','id')->all();$payloads=NinoxServiceImport::pluck('source_hash','id')->all();
         $this->import();$this->assertSame(625,Ticket::count());$this->assertSame($versions,Service::pluck('lock_version','id')->all());
         $this->assertSame($payloads,NinoxServiceImport::pluck('source_hash','id')->all());
-        $this->assertSame(0,Artisan::call('ninox:import-service-logs'));$this->assertSame(366,Service::whereNotNull('ticket_id')->count());
+        $this->assertSame(0,Artisan::call('ninox:import-service-logs'),Artisan::output());$this->assertSame(366,Service::whereNotNull('ticket_id')->count());
         $service=Service::whereNotNull('ticket_id')->firstOrFail();
         $this->get('/operations/services?record='.$service->id)->assertOk()->assertSee('Abrir ticket '.$service->ticket->code);
     }
     public function test_linking_does_not_override_an_existing_verified_ticket(): void
     {
-        $this->assertSame(0,Artisan::call('ninox:import-service-logs'));$f=$this->workflow();
+        $this->assertSame(0,Artisan::call('ninox:import-service-logs'),Artisan::output());$f=$this->workflow();
         $service=NinoxServiceImport::firstOrFail()->service;$service->update(['ticket_id'=>$f['ticket']->id]);
         $this->assertSame(1,Artisan::call('ninox:import-tickets'));
         $this->assertSame($f['ticket']->id,$service->fresh()->ticket_id);
     }
     public function test_nonreciprocal_reference_is_not_linked(): void
     {
-        $this->assertSame(0,Artisan::call('ninox:import-service-logs'));$this->import();
+        $this->assertSame(0,Artisan::call('ninox:import-service-logs'),Artisan::output());$this->import();
         $service=Service::whereNotNull('ticket_id')->firstOrFail();$import=$service->ticket->ninoxImport;
         $payload=$import->payload;$payload['value_15']=[];$import->update(['payload'=>$payload]);$service->update(['ticket_id'=>null]);
         $this->assertSame(1,app(LinkNinoxServices::class)->execute()['link_conflicts']);$this->assertNull($service->fresh()->ticket_id);

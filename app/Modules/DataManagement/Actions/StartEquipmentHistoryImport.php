@@ -6,6 +6,7 @@ class StartEquipmentHistoryImport extends StartCatalogImport
 {
     protected function reader(): CatalogPackage { return app(EquipmentHistoryPackage::class); }
     protected function operation(): string { return 'histories'; }
+    protected function prepareCommand(): string { return 'PrepararHistoriales.cmd'; }
     protected function dispatch(string $id): void { ImportEquipmentHistoryPackage::dispatch($id)->afterCommit(); }
     protected function configureMappings(array $package): void
     {

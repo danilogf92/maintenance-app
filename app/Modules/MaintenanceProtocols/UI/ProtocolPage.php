@@ -2,7 +2,7 @@
 namespace App\Modules\MaintenanceProtocols\UI;
 use App\Livewire\Shared\RecordEditor;
 use App\Modules\MaintenanceProtocols\Configuration\{Fields, Tabs, Layout, Columns, TableColumns, Permissions};
-use App\Modules\MaintenanceProtocols\Models\{MaintenanceProtocol, ProtocolStep};
+use App\Modules\MaintenanceProtocols\Models\{MaintenanceProtocol, ProtocolStep, ProtocolFile};
 use App\Modules\MaintenanceProtocols\Queries\ProtocolQuery;
 use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\Locked;
@@ -37,7 +37,8 @@ class ProtocolPage extends RecordEditor
     protected function persistRecord(): Model { abort(403); }
     protected function removeRecord(int $id): void { abort(403); }
     public function requestOpenRecordDelete(): void { abort(403); }
-    public function resetColumns(): void { $this->visibleColumns = ['name', 'code', 'version', 'type', 'steps_count']; $this->saveViewSettings(); }
+    public function resetColumns(): void { $this->showAllColumns(); }
+    public function togglePending(): void { Permissions::authorize(); $this->closeForm(); $this->showPending = !$this->showPending; }
     public function render()
     {
         $query = app(ProtocolQuery::class); $items = $query->records($this->search);
@@ -45,7 +46,8 @@ class ProtocolPage extends RecordEditor
             'editorTabs' => Tabs::definitions(), 'editorFields' => Fields::definitions(), 'editorLayoutStyle' => Layout::styles(),
             'canManage' => false, 'canViewRelation' => false, 'protocolDetails' => $query->details($this->formOpen ? $this->editingId : null),
             'pendingCount' => ProtocolStep::whereNull('maintenance_protocol_id')->count(),
-            'pendingSteps' => $this->showPending ? $query->pending() : collect(),
+            'pendingSteps' => $this->showPending ? $query->pending($this->search) : collect(),
+            'protocolCount' => MaintenanceProtocol::count(), 'stepCount' => ProtocolStep::count(), 'fileCount' => ProtocolFile::count(),
         ]))->layout('components.layouts.app');
     }
 }

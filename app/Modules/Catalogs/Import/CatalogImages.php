@@ -9,6 +9,11 @@ class CatalogImages
         $counts = ['images_ready' => 0, 'images_missing' => 0, 'images_invalid' => 0];
         foreach ($files as $file) {
             $asset = $import->assets()->firstOrCreate(['sha256' => $file['sha256']], ['name' => $file['name'], 'status' => 'missing']);
+            $disk = Storage::disk('local');
+            if ($asset->status === 'ready' && $asset->path && $disk->exists($asset->path)
+                && hash_file('sha256', $disk->path($asset->path)) === $file['sha256']) {
+                $counts['images_ready']++; continue;
+            }
             $base = realpath($root); $path = $base ? realpath($base.'/'.$file['path']) : false;
             $status = 'missing'; $stored = null; $mime = null;
             if ($path && str_starts_with($path, $base.DIRECTORY_SEPARATOR) && is_file($path)) {

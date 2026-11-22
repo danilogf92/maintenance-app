@@ -9,8 +9,9 @@ class Entities
             'equipment_models' => 'Modelos', 'equipment' => 'Equipos', 'field_engineers' => 'Ingenieros de servicio',
             'equipment_client_histories' => 'Historial de clientes de equipos', 'equipment_institution_histories' => 'Historial de centros de equipos',
             'tickets' => 'Tickets', 'ticket_field_engineer' => 'Asignaciones históricas de ingenieros',
-            'services' => 'Servicios', 'activities' => 'Actividades y hallazgos', 'technical_reports' => 'Informes técnicos',
-            'maintenance_contracts' => 'Contratos', 'contract_equipment_coverages' => 'Coberturas de equipos por contrato',
+            'services' => 'Servicios', 'service_components' => 'Componentes por atención', 'service_recommendations' => 'Recomendaciones por atención', 'activities' => 'Actividades y hallazgos', 'technical_reports' => 'Informes técnicos',
+            'maintenance_contracts' => 'Contratos', 'contract_equipment_sources' => 'Equipos asociados a contratos: por confirmar',
+            'contract_equipment_coverages' => 'Coberturas de equipos por contrato',
             'maintenance_plans' => 'Planes de mantenimiento', 'maintenance_visits' => 'Visitas planificadas',
             'maintenance_protocols' => 'Protocolos', 'maintenance_protocol_steps' => 'Pasos de protocolos',
             'maintenance_protocol_files' => 'Referencias de protocolos', 'service_protocol_applications' => 'Protocolos aplicados'];

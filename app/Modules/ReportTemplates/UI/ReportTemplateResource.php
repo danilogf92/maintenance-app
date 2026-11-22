@@ -16,6 +16,7 @@ use Filament\Tables\Table;
 
 class ReportTemplateResource extends Resource
 {
+    protected static string|\UnitEnum|null $navigationGroup = 'Documentos';
     protected static ?string $model = ReportTemplate::class;
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
     protected static ?string $modelLabel = 'plantilla de informe';
@@ -42,7 +43,7 @@ class ReportTemplateResource extends Resource
     {
         return $table->columns([
             TextColumn::make('name')->label('Plantilla')->searchable()->sortable(),
-            TextColumn::make('published_version_id')->label('Estado')->formatStateUsing(fn ($state) => $state ? 'Publicada' : 'Borrador')->placeholder('Borrador'),
+            TextColumn::make('published_version_id')->label('Estado')->badge()->color(fn ($state) => $state ? 'success' : 'gray')->formatStateUsing(fn ($state) => $state ? 'Publicada' : 'Borrador')->placeholder('Borrador'),
             TextColumn::make('updated_at')->label('Modificada')->dateTime('d/m/Y H:i')->sortable(),
         ])->recordActions([EditAction::make(), Action::make('duplicate')->label('Duplicar')
             ->icon('heroicon-o-document-duplicate')->action(function (ReportTemplate $record) {

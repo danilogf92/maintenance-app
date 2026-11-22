@@ -10,7 +10,9 @@ class CatalogImportDiagnostics
         $created = array_sum(array_column($run->summary ?? [], 'created')); $issues = $run->issues ?? [];
         $updated = array_sum(array_column($run->summary ?? [], 'updated'));
         $linked = count(array_filter($run->link_results ?? [], fn ($r) => $r['status'] === 'linked'));
-        $operation = $run->operation === 'histories' ? 'load_equipment_histories' : 'load_clients_and_institutions';
+        $operation = match ($run->operation) {
+            'histories' => 'load_equipment_histories', 'contracts' => 'load_contracts_and_equipment', default => 'load_clients_and_institutions',
+        };
         $finished = $run->finished_at !== null;
         return ['status.json' => ['run_id' => $run->id, 'operation' => $operation, 'status' => $run->status,
             'finished' => $finished, 'database_modified' => $created + $updated + $linked > 0, 'created_records' => $created, 'updated_records' => $updated, 'linked_relations' => $linked, 'tables' => $run->summary ?? [],
@@ -21,13 +23,17 @@ class CatalogImportDiagnostics
                 'tables' => $run->summary ?? [], 'requires_relationship_validation' => $run->operation !== 'histories' || !$finished || $run->status === 'failed'
                     || (bool)array_filter($run->link_results ?? [], fn ($r) => in_array($r['status'], ['pending', 'conflict'], true))
                     || (bool)array_filter($issues, fn ($i) => ($i['code'] ?? '') !== 'date_missing')],
-            'assignment-results.json' => ['run_id' => $run->id, 'assignments' => $run->link_results ?? []]];
+            'assignment-results.json' => ['run_id' => $run->id, 'assignments' => $run->link_results ?? []],
+            'summary.json' => app(\App\Modules\DataManagement\Operations\LegacyRunReport::class)->payload($run)];
     }
     public function writeResult(DataImportRun $run): void
     {
         foreach ($this->resultPayload($run) as $name => $value) {
             Storage::disk('local')->put('data-management/imports/'.$run->id.'/'.$name, json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
         }
+        Storage::disk('local')->put('data-management/imports/'.$run->id.'/resumen.md',
+            app(\App\Modules\DataManagement\Operations\OperationReport::class)->markdown(
+                app(\App\Modules\DataManagement\Operations\LegacyRunReport::class)->payload($run)));
     }
     public function create(DataImportRun $run): string
     {
@@ -49,6 +55,8 @@ class CatalogImportDiagnostics
                 $json = json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
                 $disk->put($directory.'/'.$name, $json); $zip->addFromString($name, $json);
             }
+            $markdown = app(\App\Modules\DataManagement\Operations\OperationReport::class)->markdown($payload['summary.json']);
+            $disk->put($directory.'/resumen.md', $markdown); $zip->addFromString('resumen.md', $markdown);
         } finally { $zip->close(); }
         return $path;
     }

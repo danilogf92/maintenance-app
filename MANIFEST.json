@@ -1,9 +1,9 @@
 {
-  "version": "11.64.0",
+  "version": "11.69.0",
   "files": [
     {
       "path": ".dockerignore",
-      "sha256": "78da4835e761dc86587d80f8e9c527281f9ba75d04205f830b2ab2b874947d5f"
+      "sha256": "580186fa9c0af7fdc7c6bc1431ead5a8259d228eb8af3c97bd025bc9c74e2faa"
     },
     {
       "path": ".editorconfig",
@@ -19,11 +19,15 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "3a9f60740a34d10cd3a1694a010dc174633cc96b96f324855836badfe810145f"
+      "sha256": "c565c1ebf72a328672a7651b7e554e8740e23d76c3e00b6e8ba6fba434461596"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "ef279ad04932cdd22afd2f5cb83f95413032c961932faf2c6f1f09aa9d81f9d2"
+      "sha256": "9ed4ec90ac374c78c11eb456354a8dc5eaea049c65f6fbafe34287181513df45"
+    },
+    {
+      "path": "CargarPendientes.cmd",
+      "sha256": "13ebe0bd25ee57858e39174fa59a416febc7699425527eebf08c138b6c4f327c"
     },
     {
       "path": "Detener.cmd",
@@ -31,7 +35,7 @@
     },
     {
       "path": "Dockerfile",
-      "sha256": "ead5166007b1c1e5a760cc67d0d435065f510778601aedc66fa59d3cdd95545a"
+      "sha256": "b02a80a227345212e7fa99493d93f44d3d7fbfee82eb97d5536b11dd506373a5"
     },
     {
       "path": "Iniciar.cmd",
@@ -47,11 +51,15 @@
     },
     {
       "path": "README.md",
-      "sha256": "596e34b079aeead394ebe78e6d53bf2e1f544c3822015ee7bddc306fa2bdfb23"
+      "sha256": "66108a72c7ec5d4b2cd138f8c22bf413fdea863331a2c13d07779a29f9e3b950"
+    },
+    {
+      "path": "RevisarDatos.cmd",
+      "sha256": "1b78c3f0a1a0a6ef58f9fb23eed3a389342459dcb6b693d45368841068bba876"
     },
     {
       "path": "VERSION",
-      "sha256": "7e3e7d9b3961bbbaedd7d02014856a0bf2d2fcb8b1b39fc9597979984efb2a83"
+      "sha256": "4c3062d84f5ef8dee61ba448a12e18d1120c7844e04e76762cc8f19eb939ced8"
     },
     {
       "path": "app/Console/Commands/ApplyProjectPalette.php",
@@ -75,11 +83,15 @@
     },
     {
       "path": "app/Console/Commands/ImportNinoxServiceLogs.php",
-      "sha256": "8d9268427d6d73804cf44a7063dd04cdb63c3af2e7790ad9068fee2d8f805594"
+      "sha256": "d86458e175e74309bfd1e1e89cc713fa7299a28453f29bc3359f0b2514d8e050"
     },
     {
       "path": "app/Console/Commands/ImportNinoxTickets.php",
       "sha256": "6a46fd0410d4e19fe52d1e15e74659cbb9a2e3f88745bc090a79ce1492204329"
+    },
+    {
+      "path": "app/Console/Commands/ImportPendingData.php",
+      "sha256": "c985c33f5c3674525f9091d5306a7ce0eb7e76a5a4beab5e3928b91af12f8957"
     },
     {
       "path": "app/Console/Commands/InstallProjectBranding.php",
@@ -110,12 +122,16 @@
       "sha256": "e5db2a51487a32595c554a8613d97b3d62cdb0d2de9c4dcd688425697cf0ffc5"
     },
     {
+      "path": "app/Filament/Pages/AdminDashboard.php",
+      "sha256": "1b6392d320646e4c4f9da943e41112a7f5e7e29081243f9fc03ce4998969ed7d"
+    },
+    {
       "path": "app/Filament/Pages/Auth/Login.php",
       "sha256": "6478bf53c0034d5df1736e84b356bd3d902a07d071de72d50312bd5069872a39"
     },
     {
       "path": "app/Filament/Resources/BrandSettings/BrandSettingResource.php",
-      "sha256": "149c84655ee6b604e249e37275a6ccdfba137bc8b9586aaac9422130707269c0"
+      "sha256": "bbf8b00f3d5dd6918225ebfa2d031aa7224213885816218bc2d7f50bd4dace8f"
     },
     {
       "path": "app/Filament/Resources/BrandSettings/Pages/EditBrandSetting.php",
@@ -155,7 +171,7 @@
     },
     {
       "path": "app/Filament/Resources/Roles/RoleResource.php",
-      "sha256": "147be6f6bf6c49457641e7eaaf50fea8e488b63fccc25f8dde1f6b7a46f8ef5f"
+      "sha256": "934f50a2b295a41cc0dc0c3f5ca847f8c96f451006c57b3f5e450195e4a7e885"
     },
     {
       "path": "app/Filament/Resources/UiColors/Pages/EditUiColors.php",
@@ -167,7 +183,7 @@
     },
     {
       "path": "app/Filament/Resources/UiColors/UiColorResource.php",
-      "sha256": "89c8d378f0663788cd28f4bcff726e06b57bb95aea7c3db15b328616a30a926c"
+      "sha256": "eb6eda2f101e111829453e2ade3fab0b7d3b96afe8cad31d99bec2a093c1c0e9"
     },
     {
       "path": "app/Filament/Resources/Users/Pages/CreateUser.php",
@@ -183,7 +199,11 @@
     },
     {
       "path": "app/Filament/Resources/Users/UserResource.php",
-      "sha256": "0c997a7087afb02e95b864daafb01b7888c123c84dbc3c9973fc069c5f4e581e"
+      "sha256": "1d344a97495993d23f8e5c6bd2904224f9451f76cfda8daf1049cc8f82cee4da"
+    },
+    {
+      "path": "app/Filament/Support/AdminOverview.php",
+      "sha256": "d93d45d2cba8020f83ea9e8cd364b723948c11249957e60f9615e64878898f28"
     },
     {
       "path": "app/Http/Controllers/ProfileController.php",
@@ -455,7 +475,7 @@
     },
     {
       "path": "app/Modules/Catalogs/Import/CatalogImages.php",
-      "sha256": "19444ad2deb9acfbcf92ffd59ac28d8158845d4be9c5f2207762c6579c95524f"
+      "sha256": "e224646f0946a19fc6bf6f225b9eac7e7a0ee990f87c7239fdf997261792e707"
     },
     {
       "path": "app/Modules/Catalogs/Import/CatalogSource.php",
@@ -771,7 +791,7 @@
     },
     {
       "path": "app/Modules/Contracts/Configuration/Columns.php",
-      "sha256": "fec1f45b5eed2af060b1d6856265da9c45ccab42bb9b75c38c9e1cf0a814a606"
+      "sha256": "54367ee9b6031c81d7b748322b213298df7111b9350885a35e5b02aa423739db"
     },
     {
       "path": "app/Modules/Contracts/Configuration/Fields.php",
@@ -802,6 +822,10 @@
       "sha256": "b76b7db4e91899a9bb959970786810f60358be4bcc5553d9386a722f939212b5"
     },
     {
+      "path": "app/Modules/Contracts/Models/ContractEquipmentSource.php",
+      "sha256": "29bfc45a29b52a921b334109d05b420c706432fecf77da1d54e36072291a9b94"
+    },
+    {
       "path": "app/Modules/Contracts/Models/EquipmentCoverage.php",
       "sha256": "fe6d8e1787661027d22cedbf777b10bb900e448039e987765e8c10c0d63c385c"
     },
@@ -818,8 +842,12 @@
       "sha256": "fa1cd18912d96ea89c7a3eeffb1fb3df30d690a393c22687b479203a5ff21e81"
     },
     {
+      "path": "app/Modules/Contracts/Queries/ImportedEquipment.php",
+      "sha256": "c4b34c3926d44802e45ab8904cf96d535ce450ff6c8034423e09335bc9b35b58"
+    },
+    {
       "path": "app/Modules/Contracts/README.md",
-      "sha256": "f3a57cdf03ef253001a406bfc09bb044d06a28668810acc3c0fd700582cb823f"
+      "sha256": "8618d160bcc0b0e5e6477e5b8647db52984acba57f8406152fb17a87996e315a"
     },
     {
       "path": "app/Modules/Contracts/UI/ContractEditor.php",
@@ -831,11 +859,11 @@
     },
     {
       "path": "app/Modules/Contracts/UI/Coverages.php",
-      "sha256": "baf599791dd4af1e8f4188da8031fafb0e5b0b61e5f1355f1d8ef4f83b16b639"
+      "sha256": "ada87cebe9f95686cc871f77cdbb28eec84940b2f6980b066dcd727da1b9d359"
     },
     {
       "path": "app/Modules/Contracts/UI/Views/coverages.blade.php",
-      "sha256": "15ef7a210be72252a358d425f7d81f372c36f858e3e4f98049e830ccfb965574"
+      "sha256": "7db5702f6fa84b2cfac70d469c7ecc0f3a7f18239db286428de70a9f85699017"
     },
     {
       "path": "app/Modules/Contracts/UI/Views/editor.blade.php",
@@ -844,6 +872,10 @@
     {
       "path": "app/Modules/Contracts/UI/Views/field.blade.php",
       "sha256": "5374c02dd1d8e1454af10f54df8308cf92035fddf1cbc71d799e6875b1aaa26d"
+    },
+    {
+      "path": "app/Modules/Contracts/UI/Views/imported-equipment.blade.php",
+      "sha256": "6ac4a02054db3f77fd1db2fd73a2ed39b1a4461eab4b32a57026207faa476dde"
     },
     {
       "path": "app/Modules/Contracts/UI/Views/page.blade.php",
@@ -859,7 +891,7 @@
     },
     {
       "path": "app/Modules/DataManagement/Actions/CatalogImportDiagnostics.php",
-      "sha256": "4b665a7361aafda1bd034071b33d0573db19ccf2ba017d855e0793b0608c8465"
+      "sha256": "fa76dfee2ec646ceebc02e4a03b867cf78d911812ab2fe4ea401728f6aa0f25b"
     },
     {
       "path": "app/Modules/DataManagement/Actions/ReadInventory.php",
@@ -875,15 +907,47 @@
     },
     {
       "path": "app/Modules/DataManagement/Actions/StartCatalogImport.php",
-      "sha256": "71744eb9800fd0c8f05fb3b0609f6e5a9934c975cb25250ee40a5e696ff40f74"
+      "sha256": "10a70db84101fa45af9f753c5875a694e850ac52fa68de12a58551e37e2b8030"
+    },
+    {
+      "path": "app/Modules/DataManagement/Actions/StartContractImport.php",
+      "sha256": "68ec2b3853c99e97cedc50e89a87dcd3ca356552c14b4c812774e3606bf052c0"
     },
     {
       "path": "app/Modules/DataManagement/Actions/StartEquipmentHistoryImport.php",
-      "sha256": "827533eec5883bdbc1d6f060bb4c1ca8d37092de13895ee2534ac9778e1f2be6"
+      "sha256": "29c0ca3fae520f2b01dde16227d03a26fb7052ee90bfd1dbd969945246de4960"
+    },
+    {
+      "path": "app/Modules/DataManagement/Batch/FinishImport.php",
+      "sha256": "cd6de267651f6dc681c9f3b9acd7ce605e8f549036c687254431f5a9e2522c60"
+    },
+    {
+      "path": "app/Modules/DataManagement/Batch/PrepareImport.php",
+      "sha256": "e174ee46daab35ef3da81513026dacaac5e2690db5755bad337cbef052ab64e5"
+    },
+    {
+      "path": "app/Modules/DataManagement/Batch/ReferencePresence.php",
+      "sha256": "9529f17724cdc71ea5f9dfcb3d3b1552edf8107ece1d2d15fdb477b597fa0bd2"
+    },
+    {
+      "path": "app/Modules/DataManagement/Batch/ResumeImport.php",
+      "sha256": "6e8b3ba3522527edda0ade371d80bf8b8c842fc329812cf66e2adbe628a6ad80"
+    },
+    {
+      "path": "app/Modules/DataManagement/Batch/RunImportBatch.php",
+      "sha256": "f4c666d38715a6ecc56d91a56d795dafca028a7233db9a0fc859fef965d2f463"
+    },
+    {
+      "path": "app/Modules/DataManagement/Batch/SnapshotReader.php",
+      "sha256": "357d96a6f42de516042985fe7b88ea197a80f1a010a23cccf14e90b7adc1a2fb"
+    },
+    {
+      "path": "app/Modules/DataManagement/Configuration/ContractIssues.php",
+      "sha256": "6d0ec94e8c50f186a61e23f134f4bfc318c8de6db68f11f8056aa29737ef2afb"
     },
     {
       "path": "app/Modules/DataManagement/Configuration/Entities.php",
-      "sha256": "de5377d94186ab733adfca371bbd313668584f705245ac8032d5bfde0da775d7"
+      "sha256": "531d31a33855cfaac45d6141e3bddeed0db59aa56ff7395926a7a34ced08a3e7"
     },
     {
       "path": "app/Modules/DataManagement/Configuration/EquipmentHistories.php",
@@ -899,7 +963,7 @@
     },
     {
       "path": "app/Modules/DataManagement/Configuration/SourceHints.php",
-      "sha256": "fa004158be5f81e188048e5d289aff20bf619bf9c4138593584cf3b46e032782"
+      "sha256": "c5516ea85b95c2b1b839c761eae554e28a388338b0c8a2f24a3facbf8a45e73d"
     },
     {
       "path": "app/Modules/DataManagement/DataManagementModule.php",
@@ -907,23 +971,51 @@
     },
     {
       "path": "app/Modules/DataManagement/Import/CatalogRecord.php",
-      "sha256": "2c36e15c02c5776b74476e6dfce767f8feb5c59dccbd600b4f6ddd707ab05042"
+      "sha256": "cc4393ba52837e10db39f658a61572cf0236871593527a90f843dcac242bf9cb"
+    },
+    {
+      "path": "app/Modules/DataManagement/Import/ContractEquipmentRecord.php",
+      "sha256": "55f814a3820059fba9f3e970d288b25f25987b27ce1c8bfaeba907f42d00bf63"
+    },
+    {
+      "path": "app/Modules/DataManagement/Import/ContractRecord.php",
+      "sha256": "52b9bc2d74bbb71b5dfbfbfbad2e5bb9c2257c28d3e6bb3e7347089414060624"
     },
     {
       "path": "app/Modules/DataManagement/Import/EquipmentHistoryRecord.php",
       "sha256": "107ec52687b0431d39b0270d065abdf95c05323d0e04cf6157103584a0e4972a"
     },
     {
+      "path": "app/Modules/DataManagement/Import/ImportIdentity.php",
+      "sha256": "4100c244703cce7d6d1fe8ef179306624e8bc982ce2b48b9acd617f946f31072"
+    },
+    {
       "path": "app/Modules/DataManagement/Jobs/ImportCatalogPackage.php",
-      "sha256": "7ae6ccf6280775e1450b55aacc4047d95bf0fd3c6e8e600fe4d6ce792c47cebf"
+      "sha256": "f8a1597ab05b8070b26b165f6b3e4aac35e5f5f1c329fceb882bbff7f7852ee4"
+    },
+    {
+      "path": "app/Modules/DataManagement/Jobs/ImportContractPackage.php",
+      "sha256": "bc7249fc9cd23b0a2e17e0e4e8ab97f1267db1e7982c669aa30415726eef0f55"
     },
     {
       "path": "app/Modules/DataManagement/Jobs/ImportEquipmentHistoryPackage.php",
-      "sha256": "c7433eaf1b49097233cf7c0afb8ddac9f3b07a2b06bf8154a0287f7e5273f4bc"
+      "sha256": "6426be9efece3b2bfbcd1c627357327de19ba0acf12d254a17e50fe6a1e8bfc7"
+    },
+    {
+      "path": "app/Modules/DataManagement/Jobs/ProcessImportBatch.php",
+      "sha256": "f4e5034e7960332e70c94b9408cad725d7cf9461631fe78044eb806fe260db58"
+    },
+    {
+      "path": "app/Modules/DataManagement/Jobs/RunDataOperation.php",
+      "sha256": "c4549190d249e9e89532378b107d584414527115ccb3b8595a21ad5c1e01be84"
     },
     {
       "path": "app/Modules/DataManagement/Models/DataImportRun.php",
-      "sha256": "175e21d8194859fa242cfb93ffc402ae06cf16258300de1af57d1a80bb918493"
+      "sha256": "c7e33d12c20547811cd901bdb05359cc0eceab9a3a3e86010c6f417f625cc9ca"
+    },
+    {
+      "path": "app/Modules/DataManagement/Models/DataOperation.php",
+      "sha256": "7d686244aa06544754d2947a67d5b1c914f23feeeaf8d6403ce4fccdae7f58ca"
     },
     {
       "path": "app/Modules/DataManagement/Models/DataSourceRecord.php",
@@ -934,20 +1026,136 @@
       "sha256": "6e0c5c59c9440dd932c04ff8122613900d3a971e2576f7762aa749d1b6321709"
     },
     {
+      "path": "app/Modules/DataManagement/Operations/ApplyDatasetSeed.php",
+      "sha256": "463fc9bdb721fc83249c23a8aeb5d1be23ea9e21000292fdfe0e2220321a5f1d"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/CreateDatasetSeed.php",
+      "sha256": "167bcc40d6e7ee2b2c8d491a4850f37e5b996ea40986a5fdce0824557d9fef43"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/DatasetFiles.php",
+      "sha256": "96bd1d00111068c0ab04860c4ec8e4d9a38662b403279db508800aa87ed017f4"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/DatasetTables.php",
+      "sha256": "178d4e649137bb657b80fdb7718d692152db2b6d32ea72df44feed485930ea8f"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/EraseDataset.php",
+      "sha256": "8322e7d297a07472a5dd5f6bd1ef2cdc0fe690914bcfb38848533d5fd4b2938e"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/ImportProtocolSource.php",
+      "sha256": "2e94df98d548f4f08994fbaaf8d310520dc31595eece0ad995962f6e1318e320"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/ImportRelations.php",
+      "sha256": "b9080596b8b018cec70010d5fe08e9655fa4739f288f47db73f2bab0b13b9362"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/ImportRows.php",
+      "sha256": "576cbdb1045c04f8ab4347f2a296b992f7f89e027bec5c4dd48653dbf04a80c0"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/ImportSource.php",
+      "sha256": "7f46be5eed577400976f7dd119fea7049e6cc1b947c3a8d322ec280caa5326bb"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/LegacyRunReport.php",
+      "sha256": "a9bea0b09d4f4407dbb41ad2f64c95e8244fcfc9061f4a97812f8fb60c1916af"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/OperationAccess.php",
+      "sha256": "68ad66cf9890d6f7cec058824ad1ae53885bb5614019bdcd8b810cf1b89a9c46"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/OperationCache.php",
+      "sha256": "b9d89777e529be335acb6808621403733d2faac663790c980da0481573267faa"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/OperationException.php",
+      "sha256": "d5e844fb4f23588fb46cda6a2a62f332d536bb89f8ee69fc2f6f1930f9e2ff23"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/OperationReport.php",
+      "sha256": "9ddc0985270eebefb2db34f855274aff222dee2b020a18a2986f6b030e0ba7f9"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/ProtectedAccount.php",
+      "sha256": "daa5b32c7c507f59f1239d20954527618da4a784b73d82d52d6d0e6bca9f437a"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/SeedDataset.php",
+      "sha256": "1e9334eda153d3f0ba537bd0d3e0a8ca184091095e7e62136ca8d757149d3dd4"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/SourceConnection.php",
+      "sha256": "7462ac3ca3e3ec5d592130db7ebb6b94736d549d7dc6d2e09ec172beb505c9f3"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/SourceSnapshot.php",
+      "sha256": "cfea8d9dc5537291b7223f3ac1ed9ca83916b9b11a7e77628618b404dab08d86"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/StartOperation.php",
+      "sha256": "890a67ebf3b88509343ff84dc7970aa1b04a842e6f4fd4a0b7ce649575bc20c8"
+    },
+    {
+      "path": "app/Modules/DataManagement/Operations/UpdateResults.php",
+      "sha256": "2539f0be5d0b3619f9f93d43c1c2e38488b821e3f7493cac6220f352e7d78236"
+    },
+    {
+      "path": "app/Modules/DataManagement/Queries/OperationalReadiness.php",
+      "sha256": "ed648cb01930689b6d9c1379b6904569739f2090858452bbba40ea307f279849"
+    },
+    {
       "path": "app/Modules/DataManagement/Queries/Reconciliation.php",
       "sha256": "b5d843b561bf390a613c25dc77eea41830fa7e8e32c489cd5cb36752806b7a7a"
     },
     {
       "path": "app/Modules/DataManagement/Queries/SchemaReview.php",
-      "sha256": "9a1c003778fffcbec4ac523117e88728b38bff7993217c08ed0331f8342fa9bc"
+      "sha256": "a704f92ee7b97ec24548a9b37c860c7739017c6b32d5158bdba67919b889f74d"
     },
     {
       "path": "app/Modules/DataManagement/README.md",
-      "sha256": "0140bbd794a880c0343edde6bd95dd3101baf8c8622caf2b30a29955e31252f1"
+      "sha256": "35c37e3ca37144bdae798c02d2322f4398b3c449f5c0acb5e91570615d695a6c"
+    },
+    {
+      "path": "app/Modules/DataManagement/Seed/SeedOrganizations.php",
+      "sha256": "7bf2315fc8ce739ae3dc73200491b9a312ae9eb19b5a4995fa8a978574782037"
+    },
+    {
+      "path": "app/Modules/DataManagement/Seed/SeedPlanning.php",
+      "sha256": "6c90f213d765969622b18fce4e3873c742f4bd0c92d051babf530da17317552f"
+    },
+    {
+      "path": "app/Modules/DataManagement/Seed/SeedRecords.php",
+      "sha256": "ebd45763a0f3e5a750a4805d347b23f6238b22fc0d9d40f60f1f9be75f543489"
+    },
+    {
+      "path": "app/Modules/DataManagement/Seed/SeedWorkflow.php",
+      "sha256": "1e74b52820d743f37def3c9915de692b22db87b76c4e4d7854a0e059504aa6d4"
+    },
+    {
+      "path": "app/Modules/DataManagement/ServiceDetails/DetailAsset.php",
+      "sha256": "584a94de894e557fcc21e325d3f2825656c66a66dca2762f77c58e654b8dbb95"
+    },
+    {
+      "path": "app/Modules/DataManagement/ServiceDetails/DetailFields.php",
+      "sha256": "c7d03441c684fb5b5ae9ded4c4cda90f2d62598538ea3cb2c65adc179e1e0392"
+    },
+    {
+      "path": "app/Modules/DataManagement/ServiceDetails/ImportServiceDetail.php",
+      "sha256": "e6de4aef5d8093d973b8ef07d6840a102fd0102905ba2d367878fa9732fe4008"
     },
     {
       "path": "app/Modules/DataManagement/Support/CatalogPackage.php",
       "sha256": "2031d70a8205e7ce499cd62b43b74cdf496bac5e1a6e740ad10bd4645d40a7df"
+    },
+    {
+      "path": "app/Modules/DataManagement/Support/ContractPackage.php",
+      "sha256": "5a1bdf33a7ebb0a11960dfb77a149d3ff0e7a70c92e03bac67dd7dd52c21ea8a"
     },
     {
       "path": "app/Modules/DataManagement/Support/EquipmentHistoryPackage.php",
@@ -963,7 +1171,7 @@
     },
     {
       "path": "app/Modules/DataManagement/Support/MappingStore.php",
-      "sha256": "258c49cc18a904a37c82e8a0fc2707cd9355b3be44d9ff4f0fd3a51b5802f4d2"
+      "sha256": "54ab42945ac6c90bc55641233b5bc96bef4f8f66085539d8c45e58b44e4b2c07"
     },
     {
       "path": "app/Modules/DataManagement/Support/SourceName.php",
@@ -971,11 +1179,19 @@
     },
     {
       "path": "app/Modules/DataManagement/UI/DataManagementPage.php",
-      "sha256": "17913f803493bbb93201b1ae493ef13ef81ca9aa639c7bcd365116ffbc3b2a6e"
+      "sha256": "f1f3de3515e199963ffe266a8087665351c4ecc557bf1fde7f198d0a9b907a61"
+    },
+    {
+      "path": "app/Modules/DataManagement/UI/ManagesOperations.php",
+      "sha256": "2b5db1a664a58cfb9369535d3bd926563ec1c4c77ad68535ce03831bc3c082f3"
     },
     {
       "path": "app/Modules/DataManagement/UI/Views/assignment-results.blade.php",
       "sha256": "3941e72ac002696dfec74bc5f2e071651dd9ee02d46e5cbced9db2804eb512e7"
+    },
+    {
+      "path": "app/Modules/DataManagement/UI/Views/contract-import.blade.php",
+      "sha256": "4668b675c9f06c94ab869547eb141ccc9e03accd094e2e7152640d36eadefdc7"
     },
     {
       "path": "app/Modules/DataManagement/UI/Views/diagnostics.blade.php",
@@ -987,23 +1203,43 @@
     },
     {
       "path": "app/Modules/DataManagement/UI/Views/imports.blade.php",
-      "sha256": "2e267206685225edd9a8f1c5a24760148beb881bad36fd10e2aa6b5ea535f1da"
+      "sha256": "140e665aeca55a41c5bc5e30e239076b729c1fcdfe2bd614a8604cec3c1ba8ba"
     },
     {
       "path": "app/Modules/DataManagement/UI/Views/mappings.blade.php",
       "sha256": "c00bb4e8e1ad21c982696d5a7c6296bb4a18d3dbac35543282b86c782d9fae1a"
     },
     {
+      "path": "app/Modules/DataManagement/UI/Views/operation-actions.blade.php",
+      "sha256": "28487e3b31325368047a9eb8f608d2d9f616a993cbd127c68b83cbc0fd39b774"
+    },
+    {
+      "path": "app/Modules/DataManagement/UI/Views/operation-details.blade.php",
+      "sha256": "c6084a7d56519c34aafb3be8740df7821bfc5ada8c5bae6de62e6067083e8bd1"
+    },
+    {
+      "path": "app/Modules/DataManagement/UI/Views/operations.blade.php",
+      "sha256": "a285890f52d69212734fdad36bd044dba63988acab35618a1d725d7f8e804c2d"
+    },
+    {
       "path": "app/Modules/DataManagement/UI/Views/overview.blade.php",
-      "sha256": "bb16963f7cf97775c18e688586780d062d9753bec9fac2b350de2fe7e597b9b0"
+      "sha256": "2c84224142e71baa116bd5882fee59b4ad6dedf09ef29fdb98facd314e8ecba3"
     },
     {
       "path": "app/Modules/DataManagement/UI/Views/page.blade.php",
-      "sha256": "18e7f25e40a6aae0fa4fad84b23e631ce4ab425ab18b91923f55e66a8a9c5347"
+      "sha256": "4ffb21bbe1e7e0a5790d49b48614964ae13440fdc92516190338f4450ff79f43"
+    },
+    {
+      "path": "app/Modules/DataManagement/UI/Views/readiness.blade.php",
+      "sha256": "0f3c5075f84b5d2ac88ba183bf881e047fc258fd93a78c124e5144494fa14c4e"
     },
     {
       "path": "app/Modules/DataManagement/UI/Views/relations.blade.php",
       "sha256": "6a100d7d6595459557d37d54ff34061af0d19106a526a10ea6d4709a21f79c97"
+    },
+    {
+      "path": "app/Modules/DataManagement/UI/Views/updates.blade.php",
+      "sha256": "4e653589e48f59a2c5e09c0386d3ad4b315b0e31d3be5b59962a9c9b8c344e0d"
     },
     {
       "path": "app/Modules/DataReview/Actions/RecordReferences.php",
@@ -1611,7 +1847,7 @@
     },
     {
       "path": "app/Modules/MaintenanceProtocols/Configuration/Columns.php",
-      "sha256": "e4ac68bce5954333bdbf5ffb1304f95117a45069264314e9c9b09a7e41889ef3"
+      "sha256": "5c5fabba2379ac22a9ce15993bdbc6ff3876b443488fda587d31800b0ec9a411"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/Configuration/Fields.php",
@@ -1627,7 +1863,7 @@
     },
     {
       "path": "app/Modules/MaintenanceProtocols/Configuration/TableColumns.php",
-      "sha256": "f82cdff9db2e3a4272446c1e300cfa023eacea012c1160aaa02f549eea2582bb"
+      "sha256": "d49c5f20481bd7a28d436a5158ed0913a304d6c0030c8937a0960d14e2e761f9"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/Configuration/Tabs.php",
@@ -1647,7 +1883,7 @@
     },
     {
       "path": "app/Modules/MaintenanceProtocols/Models/MaintenanceProtocol.php",
-      "sha256": "663d287c66f89cb1f98eb4c3e23800e1da5c31f65df798c9eca1886695f7f482"
+      "sha256": "fe0efb49307ff0cd73dc1a80c02d2fb9129ec3ea6a1a264ee76758ea7ea2eba6"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/Models/ProtocolApplication.php",
@@ -1667,11 +1903,15 @@
     },
     {
       "path": "app/Modules/MaintenanceProtocols/Queries/ProtocolQuery.php",
-      "sha256": "3606fa8f4e270513caa0926b041ffaea0f66d54b5c1aa99a9f8c095e41f4cf7e"
+      "sha256": "d69b7c4b0b67237df7d710d6434175426ca11d9f9bc41f44bd0986d77ec44901"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/Queries/ProtocolReview.php",
       "sha256": "e827f5f6ac542381c6f1068b0b26af4749342b10aeb5464afe527f62569daf4f"
+    },
+    {
+      "path": "app/Modules/MaintenanceProtocols/Queries/ProtocolText.php",
+      "sha256": "74effd764fcc2a47fb16ed2ead56ad1b5bf8df07406a4aa1f393048b46a6986d"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/README.md",
@@ -1682,8 +1922,12 @@
       "sha256": "aa4fa2ca4be2f1583ed6a8d0aef0c475341025daa34a0c6be65abff4be42ec27"
     },
     {
+      "path": "app/Modules/MaintenanceProtocols/UI/Controllers/ProtocolSheetController.php",
+      "sha256": "45dddfbd222ca85cd7942d29a91d4ae1f58468d5e2233f49a552e4becf685778"
+    },
+    {
       "path": "app/Modules/MaintenanceProtocols/UI/ProtocolPage.php",
-      "sha256": "d9a346ea22d21914301764163adfd6646097b57f5eca2e8987ab2e3dcec85b89"
+      "sha256": "10ac26ba73c0834aef2d14e07bb3d2b5a988aa9c4983f8374ae82697ef79a5da"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/ServiceProtocols.php",
@@ -1695,43 +1939,55 @@
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/editor.blade.php",
-      "sha256": "cbb2e0f847a48368b83ca6959536708ae2775270dcf21eba4cafe03a14b4b9a9"
+      "sha256": "d5df671deb0655696a3ef502a58e1ad27422d75f1f8897c7a60d9c530fe1ea9c"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/field.blade.php",
-      "sha256": "2d36777693fc9a0f0030e439bba8cbb7a7107f946081e1868fb446b8dc0acee0"
+      "sha256": "836c1e2d8974f0a922e525d697eace51bbc830185c5ae75a8e9797cbd00abc7f"
+    },
+    {
+      "path": "app/Modules/MaintenanceProtocols/UI/Views/heading.blade.php",
+      "sha256": "a76b6f7307ba127d0018b1da88b2a2705061a213b5480dc2e7e43a4946a27c2a"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/page.blade.php",
-      "sha256": "7d737517288d7ea85fb8c04840a5040bb8447dc0666b611974df963887c2d210"
+      "sha256": "5e434607b09c057cd7a5968be5954c1afb96b06fb6187af415ea66b6d885c122"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/pending.blade.php",
-      "sha256": "e419c06c7d404c1cf011083fb3ae4083b80baf6302d40ad05f4cd7606c6f34eb"
+      "sha256": "5d9e4c2059459dfb2e7785cdbc682c93ca2ff88ef8af9ea67703d14eab4ff216"
+    },
+    {
+      "path": "app/Modules/MaintenanceProtocols/UI/Views/record-link.blade.php",
+      "sha256": "592713e82bf2bb6b4cc08cdf06f6104db0796041e1b8c5f24d7a8f322dcea4dd"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/relations.blade.php",
-      "sha256": "63721e55120743bfd7dcf3cab292911e62ef5151a44842667165a4c02c49663c"
+      "sha256": "27905721a1f903a23e64abe69373dfa05c1fa3dad4f0905002151a65235501cf"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/service.blade.php",
       "sha256": "795c6951d0647312863a44fb0606a040d10bd10cf2c3bfa56bbd30224fa71088"
     },
     {
+      "path": "app/Modules/MaintenanceProtocols/UI/Views/sheet.blade.php",
+      "sha256": "3e85df11c8da892683b7f76f9835bdb71537475a804376067c6b75e178fc1f08"
+    },
+    {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/step.blade.php",
-      "sha256": "d334357767d8d31f5eaadf4d68d16ccc555b3fffa4a38847465dd43eba6d1202"
+      "sha256": "6b63cb098c3d40e4da60069fd0d20aecfa01f8f0b6cd4fb19e9a2d9e2310d22d"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/steps.blade.php",
-      "sha256": "d7bda79acf2bf6834502a129551c133d18ef8a2aabca6522b95f0abb67721a4b"
+      "sha256": "b29b19148a415d37ccfa26a294b94ce2a0c1336860347e9622074c1096cb1821"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/table.blade.php",
-      "sha256": "1ddf3b387dee30315420efdcdf460c80654c706ef91d8251ac7715e66494894e"
+      "sha256": "b5d5e1cc9e1065c79eaec1e4a2defc96b1fb9611fae1a8989ff1c21cc4a35757"
     },
     {
       "path": "app/Modules/MaintenanceProtocols/UI/Views/toolbar.blade.php",
-      "sha256": "ba10069ad2ed8b7ffe96563249c4a24d40d12faf0819ad4655db8639b81aa710"
+      "sha256": "cd5406e02c30ece763bc85bac2f3fa3f61545c4b1bc9d555cc0d05f9517177d7"
     },
     {
       "path": "app/Modules/Manufacturers/Configuration/Fields.php",
@@ -1959,7 +2215,7 @@
     },
     {
       "path": "app/Modules/ReportTemplates/UI/ReportTemplateResource.php",
-      "sha256": "ba9cabf9cb8527054c451bb948762c1ccf6425a3a13f0b63696721fb3123b5dd"
+      "sha256": "dd4f6b24daa870793bbab820cf65857d68a43eb1633c78b6823fc52383d40856"
     },
     {
       "path": "app/Modules/ReportTemplates/UI/Views/Partials/DataEditor/format.blade.php",
@@ -2047,7 +2303,7 @@
     },
     {
       "path": "app/Modules/Services/Configuration/Tabs.php",
-      "sha256": "e79d75463d0393f7e0028f5f3125f5824eda1b1c23ee69c4ed6f1a91ed80f0bf"
+      "sha256": "5e50fc52b7e9e7a47bc1bf2ba0364bd2c86d584fd5cb5b8a4a80a058b61f1dde"
     },
     {
       "path": "app/Modules/Services/Import/ApprovedMappings.php",
@@ -2075,11 +2331,19 @@
     },
     {
       "path": "app/Modules/Services/Models/Service.php",
-      "sha256": "fd83d1ba91940b254dba25b3c09ddd515cc07fc658006e551f5a4ce2f8f6de17"
+      "sha256": "d8d0f3267f271fbdf545acef15616ffe259a10657d9896919b6afdcfc9689a8e"
+    },
+    {
+      "path": "app/Modules/Services/Models/ServiceComponent.php",
+      "sha256": "b6570d56d1e95c9d1cdf9cf916d2a8c0572f09493f3ea7b615e3ee63894af32b"
     },
     {
       "path": "app/Modules/Services/Models/ServiceDocument.php",
       "sha256": "135165e1e83d918ca64a9d91fa1e19e788ced9c0e7bb1e766da77d661bfc66c7"
+    },
+    {
+      "path": "app/Modules/Services/Models/ServiceRecommendation.php",
+      "sha256": "db5417d7d7a28b5aa2a5fc615d21c674c3e2f3d3185a825f900b7efa4fc0d72a"
     },
     {
       "path": "app/Modules/Services/Queries/NinoxDetails.php",
@@ -2103,7 +2367,11 @@
     },
     {
       "path": "app/Modules/Services/ServiceModule.php",
-      "sha256": "8a42292ad04ada1472e41bfbd13c1ab052d98ac366710a489021e3d242ea2014"
+      "sha256": "82a59ffb6a2724d2e3e2146a60947cc377796f2e0d033684b7ba4e4ac111346f"
+    },
+    {
+      "path": "app/Modules/Services/UI/Controllers/DetailFileController.php",
+      "sha256": "3c90d06ffa10e15eed776e3f63426b1766e9147f746e6f0c58f20437afb2629c"
     },
     {
       "path": "app/Modules/Services/UI/Controllers/ServiceDocumentController.php",
@@ -2138,6 +2406,10 @@
       "sha256": "19da1595ef31824e2f2b4d6c1499a8aa2b3b622b54cc55f0070af59949e7c5ac"
     },
     {
+      "path": "app/Modules/Services/UI/ServiceDetailsPanel.php",
+      "sha256": "26525b05ac3de47970169f073cace84094b54fce807a417a28f668e492a646d3"
+    },
+    {
       "path": "app/Modules/Services/UI/ServiceEditor.php",
       "sha256": "56d9a77423de42ccd54c451ab55dfd03763e119a74df008bbc2fd4c01caaa822"
     },
@@ -2159,7 +2431,7 @@
     },
     {
       "path": "app/Modules/Services/UI/Views/editor.blade.php",
-      "sha256": "1827fe7255395ceb26e83a95b0046ed62c8ce4ca4e52accb5cd39b32f5f8cd77"
+      "sha256": "8c822408e8c34b595c1f83daa94bf10847d5a5355f79be933d609a9537e43ef4"
     },
     {
       "path": "app/Modules/Services/UI/Views/field.blade.php",
@@ -2176,6 +2448,10 @@
     {
       "path": "app/Modules/Services/UI/Views/page.blade.php",
       "sha256": "978810d7a4d018bedde87dbfc8fc2e393ed309165696a4311c182ee854102b17"
+    },
+    {
+      "path": "app/Modules/Services/UI/Views/source-details.blade.php",
+      "sha256": "1f829abe55f56e4a73f978c53fa86e066c6496d61a685a9c6da301b6f6af88f9"
     },
     {
       "path": "app/Modules/Services/UI/Views/table.blade.php",
@@ -2235,11 +2511,15 @@
     },
     {
       "path": "app/Modules/TechnicalReports/Queries/ReportData.php",
-      "sha256": "35425548b60b71e7c29010b979b93814e9bd5f499831f73441282bd2357e3ff6"
+      "sha256": "fe99284c8a2fdaa3a22d9c4703fd7a479b605615a95e7455a22b9daac9468038"
     },
     {
       "path": "app/Modules/TechnicalReports/Queries/ReportQuery.php",
       "sha256": "38ba34a7e2128f6822d4a459c31056f3ae06703edf7bfab192241f83e7f46fb6"
+    },
+    {
+      "path": "app/Modules/TechnicalReports/Queries/ServiceDetailData.php",
+      "sha256": "04fd3aa13b1ec66c5359eb3f2d4ae2db712f2b4d6b45d222052f4e26dd642d37"
     },
     {
       "path": "app/Modules/TechnicalReports/README.md",
@@ -2347,7 +2627,7 @@
     },
     {
       "path": "app/Modules/Tickets/Import/ImportTicket.php",
-      "sha256": "665249b53a41b3cbe56400daa0e7c7d76cb34e7311cd0001ec3ef77635c4c2d3"
+      "sha256": "00c6c4ba94c87d1a2855d4f585dd366d913eb5d6b182ff5a0044b63781b0c052"
     },
     {
       "path": "app/Modules/Tickets/Import/LinkNinoxServices.php",
@@ -2631,7 +2911,7 @@
     },
     {
       "path": "app/Providers/Filament/AdminPanelProvider.php",
-      "sha256": "bb68aae613f1dd67167eb4525fefa7715e80e599040b0c1592675654d0050a60"
+      "sha256": "e70a99daf0c223bfc5a761428808f3a2b6b3c71f0fcca6bc10bcee12cb0416ed"
     },
     {
       "path": "app/Providers/Filament/WorkspacePanelProvider.php",
@@ -2659,7 +2939,7 @@
     },
     {
       "path": "app/Support/Navigation/OperationsNavigation.php",
-      "sha256": "230184247c458b3f57dab4181e69a7b457ab48d65eefda652c36400067f2c102"
+      "sha256": "dea24819ced9781566756a63253abf39588657cb14f4e336556daed87ee1c45a"
     },
     {
       "path": "app/Support/Ui/RecordIcons.php",
@@ -2679,7 +2959,7 @@
     },
     {
       "path": "compose.yaml",
-      "sha256": "2e4969d5344a52c030d844d60093e947bb493c005a388da3922910412a38ad52"
+      "sha256": "c9771aac35f685db6b739aed32159d9be72597c20f30adcd745a034eeeab0f35"
     },
     {
       "path": "composer.json",
@@ -2703,7 +2983,7 @@
     },
     {
       "path": "config/data-management.php",
-      "sha256": "ba4f886b19aa344be15f1eb3d6ffeced8a8c8b157868fc5eaf2482dbeab89ecb"
+      "sha256": "c3722a893dd97f3caca88fbe4a3361743f3fa478229adbecc02491349f885cc5"
     },
     {
       "path": "config/database.php",
@@ -2715,7 +2995,7 @@
     },
     {
       "path": "config/identity.php",
-      "sha256": "338ed5e3a72e22c6623157846d0cddc45ec58f8756553d50ac22cfb234fd3df9"
+      "sha256": "cd37ddc4df8ea2cf4b2a88b14e41fef7cc6ec8d68f897ef51b8d618c23f8d6f7"
     },
     {
       "path": "config/logging.php",
@@ -2739,7 +3019,7 @@
     },
     {
       "path": "config/queue.php",
-      "sha256": "ab80d1d6f703a45bdff094a785877356bf12e47aa930ef1b03c2dabe02290f26"
+      "sha256": "bb038aa0d6b3753356c11b568f356a42ad3b892b5d0fdb25ad2801264876fd82"
     },
     {
       "path": "config/report-pdf.php",
@@ -2756,6 +3036,10 @@
     {
       "path": "data/.gitignore",
       "sha256": "d0db378279c8a2e04e8ec6e78a92cee48cdab9de602f4a9c09fd014757746dac"
+    },
+    {
+      "path": "data/ConectarOrigen.ps1",
+      "sha256": "8016816c6b2fee289ad4e0a503855a5b9eecf7d9403e0a336d7ba1c95cba4790"
     },
     {
       "path": "data/LeerDatos.cmd",
@@ -2778,16 +3062,24 @@
       "sha256": "b99b11c2176edf4aac3bcb5ed12d8ee9070e10eebf90b6fab14abc637b491131"
     },
     {
+      "path": "data/PrepararContratos.cmd",
+      "sha256": "cbe8fc7a8aa0ccf26f4c44ab7179399a5d545ef4fe4c7745ae0890228dcd4bef"
+    },
+    {
+      "path": "data/PrepararContratos.ps1",
+      "sha256": "01026bbf920a73f96e051286980e460ecf98e034ecb0bcbdaf201281c67ca54b"
+    },
+    {
       "path": "data/PrepararHistoriales.cmd",
       "sha256": "da3bc100338d13453238fb181d8cf965783cc1b16ce1b5796a5dc26861173d64"
     },
     {
       "path": "data/PrepararHistoriales.ps1",
-      "sha256": "33109d93dd704c5a12fb7d5b751dfd2ac9b5a3dcddaea61dfef259ead83e2192"
+      "sha256": "15c711af7254d3113476ecde4c2cf502bfc013fcfb477ae551e74fee10632dd8"
     },
     {
       "path": "data/README.md",
-      "sha256": "d17f40c6083884ad6391d460300ece237aab37b48ec127cc004109df7d1f2d13"
+      "sha256": "56742721ff1f075b32488a43903989b5f0ad7736c420067198700401b1c4b0cd"
     },
     {
       "path": "data/configuracion.ini.example",
@@ -2795,7 +3087,7 @@
     },
     {
       "path": "data/correspondencias.json.example",
-      "sha256": "8593d5718cd0dd9615ad63ba3c00d0ad00a7532b80bfc8dd7787d466e47f2c06"
+      "sha256": "2f8fc5c641a8bd5c914ea47e76f328f3205178c8c9d4962f505591f6f9dd5101"
     },
     {
       "path": "data/scripts/CatalogRecords.ps1",
@@ -2816,6 +3108,46 @@
     {
       "path": "data/scripts/Inventory.ps1",
       "sha256": "61ea6281df29d99db36cd7c5bc6100f6aa3f37492b029d5597ae7a51c9eb51ee"
+    },
+    {
+      "path": "data/scripts/PrepareMappedPackage.ps1",
+      "sha256": "52dc9de28771bd39b5c03b6adb70641cb3019ff350fbff12c3cc71a170575c9e"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/LEEME.md",
+      "sha256": "f2e12b0dcfdc8107c1b90d5c17c74791bd9518a4bc742fcb00c0fcfae6f4884a"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/RevisarDatos.ps1",
+      "sha256": "6d8ab7c29d4b612bf42a9c2abd03c189dad05308bd4a0f0a7632262e60362e71"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/export.php",
+      "sha256": "0f8f44516df344f214fc8fb4802ccc7167f018c632c221db37f66639721cff91"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/python/database.py",
+      "sha256": "6bf1000da20abc904153795390acbacc5d4b8ef6c4703e99ac47883e19c7eca5"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/python/files.py",
+      "sha256": "ce554e95658e7a6d7abaffd52128aa2ef9687d682b55ef44983ec79f42ce4a9b"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/python/main.py",
+      "sha256": "a17ddedf6d3af713752f451f1b486ae19e8464d942da28d8e1a895e8934da5cd"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/python/report.py",
+      "sha256": "b58ea4e60ff44bf18b0495a2b74a8297779281d87821a6ee72f340b3ff8e6514"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/python/source.py",
+      "sha256": "27c53db86363c9673d6bc996d6f8249962502a6adc945fed1f9c27067f6f01d6"
+    },
+    {
+      "path": "data/tools/revisar-datos-v1/tests/test_audit.py",
+      "sha256": "507507331745cc104fc00ec79b2a3f403c403266eb7e7de94bfdb22903d3f6a2"
     },
     {
       "path": "database/factories/InstitutionFactory.php",
@@ -2840,6 +3172,10 @@
     {
       "path": "database/imports/field-engineers/import-plan.json",
       "sha256": "fe6402413b5656e49ba254d1b1eb7f84f80cf5858b75e9acfc862c4bc706a446"
+    },
+    {
+      "path": "database/imports/maintenance-protocols/images.json",
+      "sha256": "35c018427511cb26eed4dd2bd013f4a09e5a0ce73019119b5a897c27dfa508aa"
     },
     {
       "path": "database/imports/maintenance-protocols/images/016a31825c9d918a746e5511a30f3d7cc55cfd0b42fced27c4060cc7f7cd23f3.png",
@@ -3464,10 +3800,6 @@
     {
       "path": "database/imports/maintenance-protocols/images/fa836162b86d0d6f648a989f60ec934b5f4576c15d5ce6c8dfdb6eef9fefe646.png",
       "sha256": "fa836162b86d0d6f648a989f60ec934b5f4576c15d5ce6c8dfdb6eef9fefe646"
-    },
-    {
-      "path": "database/imports/maintenance-protocols/images.json",
-      "sha256": "35c018427511cb26eed4dd2bd013f4a09e5a0ce73019119b5a897c27dfa508aa"
     },
     {
       "path": "database/imports/maintenance-protocols/protocols.jsonl",
@@ -5178,6 +5510,18 @@
       "sha256": "bd9b2ee28af3ae530444c694018e7b969a4a75cdf32035b6048979bd3feb1c9b"
     },
     {
+      "path": "database/migrations/2026_10_24_000001_create_contract_equipment_sources.php",
+      "sha256": "af3e8b182fb0b870290340cd9261cfbebaf3da0b4ab0a5aa1fd0f5da15e053f7"
+    },
+    {
+      "path": "database/migrations/2026_10_24_000002_create_data_operations.php",
+      "sha256": "04092be28db3ee3bac357ea89f8a095f907d600252cbd1d356ed2fc96fa83e17"
+    },
+    {
+      "path": "database/migrations/2026_10_25_000001_service_details.php",
+      "sha256": "b37639614b6d09446efe28a6d8e21ed9413002bc3ded4d9c10e622154f8c0976"
+    },
+    {
       "path": "database/seeders/CatalogPermissionsSeeder.php",
       "sha256": "f92e7ed58285d76320f0e48a31904a53d734c74b13ed110f9c69724be3803732"
     },
@@ -5240,6 +5584,10 @@
     {
       "path": "database/seeders/WorkflowSeeder.php",
       "sha256": "5d243a8789d0fe2424495a57d5feece6d0920d01a98d531d31d72befe0b9818a"
+    },
+    {
+      "path": "docker/data-source.mount.yaml",
+      "sha256": "7da39f0c2ee52f5d0cd2e64f0cb5a690c55b0a8bd7e2b801fe30dd2cdfb899b6"
     },
     {
       "path": "docker/entrypoint.sh",
@@ -5358,6 +5706,38 @@
       "sha256": "c743cd01598422f2534bb42ceb32dbadee3be50e7dc5086e2ac618be45cd1e49"
     },
     {
+      "path": "docs/avances/AVANCE-Maintenance-APP-v11.65.0-2026-10-24.md",
+      "sha256": "a44ce38976cae1192e07ee1b709b9c8b0afc665b979ab99e166d8bcd5eb48606"
+    },
+    {
+      "path": "docs/avances/AVANCE-Maintenance-APP-v11.66.0-2026-10-24.md",
+      "sha256": "f945b8277b43b3f2ee47331e9f3085cbf2f6a3c9f9d1c0e54b2b833570383d71"
+    },
+    {
+      "path": "docs/avances/AVANCE-Maintenance-APP-v11.66.1-2026-10-24.md",
+      "sha256": "c952205f5a658735964d30cb75210833df60019b2d3141fd6c347234c085639c"
+    },
+    {
+      "path": "docs/avances/AVANCE-Maintenance-APP-v11.66.2-2026-10-24.md",
+      "sha256": "9c9de7eca862c6069a23e21f02b2d88c183fde5d45fda036749d116c2d9b0861"
+    },
+    {
+      "path": "docs/avances/AVANCE-Maintenance-APP-v11.67.0-2026-10-25.md",
+      "sha256": "a1a0fe6d406849447faca679fdf336f877ce23c317fd5bc904c4e4acaac95b04"
+    },
+    {
+      "path": "docs/avances/AVANCE-Maintenance-APP-v11.68.0-2026-10-25.md",
+      "sha256": "16887ee3f8260cd4592dc8352218a95a46f0d872f90fc0f80b30026bb987dc23"
+    },
+    {
+      "path": "docs/avances/AVANCE-Maintenance-APP-v11.68.1-2026-10-25.md",
+      "sha256": "bcea760580196e8d79308fa8ea39fdab0da5db7f361a1c1bc3ba2559cc6d8a5e"
+    },
+    {
+      "path": "docs/avances/AVANCE-Maintenance-APP-v11.69.0-2026-10-25.md",
+      "sha256": "5917199ee4dd08d8d34e0b04b1d7704495bd37ab1d2a03573774d0353a498f35"
+    },
+    {
       "path": "docs/modules/automatic-creation.md",
       "sha256": "7d5dfd4b5a38aed568536f5ba6cc18d1768380af473187e196183d9c6b99a945"
     },
@@ -5459,7 +5839,7 @@
     },
     {
       "path": "public/branding/maintenance/admin-favicon.svg",
-      "sha256": "8bf212132c2a3452732d172cbf516b075ac3d302c9bacb34c26067fabf303812"
+      "sha256": "57ecd0d96ce66bbbff3ece233aee6b1cbbcfb4d6ddb2a23678dd41ae1ae8cb2c"
     },
     {
       "path": "public/branding/maintenance/maintenance-logo-dark.svg",
@@ -5518,20 +5898,28 @@
       "sha256": "e07f8f3ca96686287313d3aca59ef5a82ea45ab9f71219163a411cef02ae0f5b"
     },
     {
-      "path": "public/css/filament/filament/app.css",
-      "sha256": "3a8b0b84b32b77ecba5434f9fd840652897b190fc318f38d534e8bf017ace90b"
-    },
-    {
       "path": "public/css/filament-compact-v26.css",
       "sha256": "2e233ac029cf54d97d490991f1c376d76917806d1dce96cbd290c49ba4816907"
+    },
+    {
+      "path": "public/css/filament/filament/app.css",
+      "sha256": "3a8b0b84b32b77ecba5434f9fd840652897b190fc318f38d534e8bf017ace90b"
     },
     {
       "path": "public/css/pages/activity-editor.css",
       "sha256": "def345f15199d5c121dbea1abb5c80cded452923985acd405d49be42cf7ac19d"
     },
     {
+      "path": "public/css/pages/admin-dashboard.css",
+      "sha256": "0611cae8f8476be13ee11b5bab207788c35dd5061f246cb52a70755d65af446f"
+    },
+    {
+      "path": "public/css/pages/admin-data.css",
+      "sha256": "48f40efb827912413c37a1fb71f5247060492c56f2e458d042efe1aeda2d2de3"
+    },
+    {
       "path": "public/css/pages/admin-identity.css",
-      "sha256": "88c59a4585e6fb093d0702cae56b3ce07b7b7f3d3d0562208988b01123a271b0"
+      "sha256": "8ad8d281d0b0dfee0dbf79aca1f7de399073c04c0ae8766d8764e409bc170d3c"
     },
     {
       "path": "public/css/pages/auth.css",
@@ -5555,7 +5943,7 @@
     },
     {
       "path": "public/css/pages/data-management.css",
-      "sha256": "b332bbbde2cb819e8f5a33be929e8962ff4d88866f6f37a29ca00e749394080c"
+      "sha256": "4e68c937663e7c48ed028d0d25ca53b191b0e247beecea9d5569a6a586abf19f"
     },
     {
       "path": "public/css/pages/data-review.css",
@@ -5570,12 +5958,20 @@
       "sha256": "459d6b99ad7d2561c8e65c58157af73b28311d1043eb78dd06f470bf2b65f79a"
     },
     {
+      "path": "public/css/pages/maintenance-protocols.css",
+      "sha256": "fe6278f935fd1311f7f93b6f96e576a5d550343b7305a21bebd9344b453d1ed1"
+    },
+    {
       "path": "public/css/pages/mobile-workspace.css",
       "sha256": "1ad9077f77c6be8ade0b75452e0b72e39f511fca811e82f9975b4bffbcd79e05"
     },
     {
       "path": "public/css/pages/operations-identity.css",
       "sha256": "913f41e17b36cd28cc5f7160c78e8a0b7d18169e890cb3d8799807b92b3b4a39"
+    },
+    {
+      "path": "public/css/pages/operations-workspace.css",
+      "sha256": "37273b867218ed288e04f93b7a01ec55152d1c164e32673fcd5de497e9890e37"
     },
     {
       "path": "public/css/pages/planning-calendar.css",
@@ -5851,7 +6247,7 @@
     },
     {
       "path": "resources/views/components/layouts/app.blade.php",
-      "sha256": "584e89ee40895f8cb09d62423c4da364da439c2791339672a8db719e935b0027"
+      "sha256": "e896b2509ba6ce4f0449585d57e904e8dc7efe884bd532deec6a986646efef83"
     },
     {
       "path": "resources/views/components/layouts/favicon.blade.php",
@@ -5859,7 +6255,7 @@
     },
     {
       "path": "resources/views/components/layouts/nav-group.blade.php",
-      "sha256": "d3258aa8aea7bcb8a87459f6fc3dcc30870760e6d88e59a3f6ef57deab271bc0"
+      "sha256": "3cc24afab25f69cab67de9ae4b1cbadd48480bb46611cebf186f1fa38a845fce"
     },
     {
       "path": "resources/views/components/layouts/navigation-controls-styles.blade.php",
@@ -5939,7 +6335,7 @@
     },
     {
       "path": "resources/views/components/record-editor/tabbed-detail.blade.php",
-      "sha256": "d5a09dfb553983038f87adebafc0202cb9e69662561fc799d5820f576dbca70e"
+      "sha256": "9bb1be73eed91938d3b6a63ac1dd557b4faf3204d0c2b62403529367daff4ec7"
     },
     {
       "path": "resources/views/components/record-editor/tabbed-editor-styles.blade.php",
@@ -5967,7 +6363,7 @@
     },
     {
       "path": "resources/views/components/record-editor/workspace-navigation.blade.php",
-      "sha256": "edfb8bb41086a476c0ff6e9fd6513bf5cefeb89441eb0a77f692bc33314ea277"
+      "sha256": "6c822d6f13ef1b7873d1d4fbf60e71679507f0ecfacf5128a6a6352337e8e511"
     },
     {
       "path": "resources/views/components/ui/deletion-modal.blade.php",
@@ -6002,12 +6398,24 @@
       "sha256": "b847cb30b8e9d990d2d0dae88b71c4910bf7c4316039dba425faa08c2a8e35b5"
     },
     {
+      "path": "resources/views/filament/admin-footer.blade.php",
+      "sha256": "db7b7f4698e9802f4649942e7d5165a47fe6a3ea357cf4f617bfe4241101fc0f"
+    },
+    {
       "path": "resources/views/filament/admin-identity.blade.php",
-      "sha256": "aac54e117d69161dd02d9f72a62e4b426b112562daa0a3fe15b78bd451491ac0"
+      "sha256": "8e23741abc93b946823b4e399fabec01235acacfd70144dbfa2ebb9dc327ae19"
+    },
+    {
+      "path": "resources/views/filament/admin-navigation.blade.php",
+      "sha256": "cc9972b9e872bd5c5d6792ab002871a954974cfe33791e5a16f60d6eed46e8c8"
     },
     {
       "path": "resources/views/filament/application-link.blade.php",
       "sha256": "56e219496eb9a9862a977c43e4faf1b57eb895cfe7e97d36188497b8cca7da0f"
+    },
+    {
+      "path": "resources/views/filament/pages/admin-dashboard.blade.php",
+      "sha256": "78e41a5a768d4a8b0541cec1c7bf5efeef28f8e9f4f12f6f23046749fa5f6112"
     },
     {
       "path": "resources/views/livewire/home.blade.php",
@@ -6091,7 +6499,7 @@
     },
     {
       "path": "routes/modules/maintenance-protocols.php",
-      "sha256": "fb533e14b5c05885bc8d2409c823a9c6ab4ccf76dabf30d42512ec90d4a2de54"
+      "sha256": "8806ed7cc4023044df7637b542b1a7cd45711dcec270b8d53e03360e813ddcd3"
     },
     {
       "path": "routes/modules/report.php",
@@ -6103,7 +6511,7 @@
     },
     {
       "path": "routes/modules/workflow.php",
-      "sha256": "4ec358e7b28f0a7746397a5a0da4a71e730521d7319b741a93092d355ec98f2b"
+      "sha256": "01c2cb373af879f9cb40006eba3d605be33a6cdbbcbc7837fbbb6f06108b967f"
     },
     {
       "path": "routes/web.php",
@@ -6111,11 +6519,11 @@
     },
     {
       "path": "scripts/Iniciar.ps1",
-      "sha256": "4dffcb256b0e080a4456450392cff34d0421e8be4ab99cd4c89c99b9ff4fc15f"
+      "sha256": "9ace5987e5e6c3c12a541a90659c5a26f2b3b7821af13d8bb3e9f99a51faf985"
     },
     {
       "path": "scripts/Install.ps1",
-      "sha256": "ba7a9c4a1971f7694844c431c2c52182e62002212aafdbf598d57115068b3488"
+      "sha256": "1adb0279709ef540837719441dfa534311c292fe8db83acad00190a7666e3b0d"
     },
     {
       "path": "scripts/Limpiar-Huerfanos.ps1",
@@ -6130,12 +6538,20 @@
       "sha256": "94ffbfc333b49b32362d78aa774d4118171107c3c21081088e602a730901c5cd"
     },
     {
+      "path": "scripts/service-photo-preview.py",
+      "sha256": "6060efa4ed30c64d76596121867355d394b6b3daab5abcff4e2f47e59138bdf3"
+    },
+    {
       "path": "tailwind.config.js",
       "sha256": "99c279df3bbf3ab69ec5e423816a6e2eda3481fef036cab274a95b8fd51eceda"
     },
     {
       "path": "tests/Feature/ActivityInterfaceTest.php",
       "sha256": "1b20b597af0c209db2f376aa90165e5d7b83d9eb0f0611383ac7072c627aab1e"
+    },
+    {
+      "path": "tests/Feature/AdminDashboardTest.php",
+      "sha256": "45a1ed66c9d78bffec9ca9d2e69cec654f3656d59a057196587b62b593254093"
     },
     {
       "path": "tests/Feature/ApplicationIdentityTest.php",
@@ -6154,6 +6570,10 @@
       "sha256": "3e043d70482b6eb82934d8fc7006e3725c771ff913336b9898ce4fa8410064fe"
     },
     {
+      "path": "tests/Feature/ContractDataImportTest.php",
+      "sha256": "c4ece040700ba8326fee4088256d0bc9ae2aac6f17ae9795b3af6be90d82f6fe"
+    },
+    {
       "path": "tests/Feature/ContractPlanningTest.php",
       "sha256": "4f98b8a19b03c146c24564864627cbeb78f4d85ab11689f1107784bb8463d9b6"
     },
@@ -6163,11 +6583,27 @@
     },
     {
       "path": "tests/Feature/DataManagementTest.php",
-      "sha256": "b4b99ae1a01a1cfdf27fd8ed104b86a5c29f9189d04e785cf405567f52ba68d6"
+      "sha256": "5dc39d0e73b8139c20a8939ba815ea76365c73b2a64b53e203541df55273048a"
+    },
+    {
+      "path": "tests/Feature/DataOperationResultsTest.php",
+      "sha256": "798d932d46123b7d40972de97665e6cc1e07d0ebfdd317237b48aa8c5558eef6"
+    },
+    {
+      "path": "tests/Feature/DataOperationsTest.php",
+      "sha256": "a2e1babf6174c3f99ae8e862ceac0a6ed72b760a15e4501df5fa5ed1b312e3c7"
+    },
+    {
+      "path": "tests/Feature/DatasetFilesTest.php",
+      "sha256": "e34e6cde5acc94e562d050b148a703eee46a8d1f1bb4387715a2bc4374257c6a"
     },
     {
       "path": "tests/Feature/DemoRefreshTest.php",
       "sha256": "f09eca3210ff7d13c87e141d029dd9b93f77a3547528a0116d302a30d31b16fe"
+    },
+    {
+      "path": "tests/Feature/DirectSeedTest.php",
+      "sha256": "a193c8888be8d6b9dd5fc1d42704cd76aedb5176918c3d3642895dc11efb8354"
     },
     {
       "path": "tests/Feature/EquipmentCatalogTest.php",
@@ -6192,6 +6628,10 @@
     {
       "path": "tests/Feature/GoogleAccessTest.php",
       "sha256": "731d6bff0a9513040224a3852b5ad439ddffdb592bcdcd4e8d847f70222d949b"
+    },
+    {
+      "path": "tests/Feature/ImportPendingDataTest.php",
+      "sha256": "040cbbfedadf7f80fd66be66f427fb3dc6a6ebb3046413a7f2891848771ce083"
     },
     {
       "path": "tests/Feature/InstallProjectBrandingTest.php",
@@ -6235,7 +6675,7 @@
     },
     {
       "path": "tests/Feature/NinoxTicketImportTest.php",
-      "sha256": "f171d28b34a7c0eae8f34facaacd48017de74db7282123c0c05423f2f3ca9cef"
+      "sha256": "62dab62172e69ee6bdc6eb7e4b4be60b2232e312e5eb93ee214556ca615c048d"
     },
     {
       "path": "tests/Feature/PageCacheTest.php",
@@ -6244,6 +6684,10 @@
     {
       "path": "tests/Feature/PagePerformanceTest.php",
       "sha256": "6a217514943c9a50357528cffc7bbfe3cf2879c5b95003065cc26c9991bb9a9a"
+    },
+    {
+      "path": "tests/Feature/ProtocolPresentationTest.php",
+      "sha256": "8c287d60053a424e9991ae24ab02c9b89cfa7ce4ead1c195127095b6922fdd7d"
     },
     {
       "path": "tests/Feature/PublicPortalTest.php",
@@ -6304,6 +6748,14 @@
     {
       "path": "tests/Feature/ReportTextFormattingTest.php",
       "sha256": "ec09d2086391fc24c20bed129cce57e6d441991bd0d3b56dd4055f4612fe295b"
+    },
+    {
+      "path": "tests/Feature/ResumableImportTest.php",
+      "sha256": "f3a757ce08898c000a1c218320012a82373554333384dab4fc282884451d1679"
+    },
+    {
+      "path": "tests/Feature/ServiceDetailImportTest.php",
+      "sha256": "f7cd665490117acd018e645bb6a2c84523c77efd6c3326286b14ce95d24dc232"
     },
     {
       "path": "tests/Feature/ServiceInterfaceTest.php",
@@ -6384,6 +6836,10 @@
     {
       "path": "tests/Support/EnforcedCsrf.php",
       "sha256": "6aa7f14b90f0d390528af2ea8cc3ccf9a0afea7bac5b46ae3b004b6ded1bc902"
+    },
+    {
+      "path": "tests/Support/ImportBatchFixture.php",
+      "sha256": "eee81ef04bb2d134b857f9936480b3df9a1d091fc1a04f61123f769fe8a47566"
     },
     {
       "path": "tests/Support/ReportFixture.php",

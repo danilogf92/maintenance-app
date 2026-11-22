@@ -1,5 +1,6 @@
 <div wire:poll.5s>
  @include('data-management::history-import')
+ @include('data-management::contract-import')
  <section class="dm-panel"><h3>Clientes y centros médicos</h3>
   <p>Lee los datos originales de DataSanitized y conserva sus identificadores. Los registros nuevos aparecen en Clientes e Instituciones.</p>
   <p class="dm-help">Se cargan los campos base: nombre, RUC, correo, teléfono y dirección según la entidad. Los demás datos originales se conservan para completar su correspondencia después.</p>
@@ -19,7 +20,7 @@
  <section class="dm-panel"><h3>Resultado de las cargas</h3>
   @forelse($importRuns as $run)
    <details class="dm-panel" @if($loop->first) open @endif wire:key="import-{{ $run->id }}"><summary>
-    {{ $run->created_at->format('d/m/Y H:i') }} · {{ $run->operation==='histories' ? 'Historiales y equipos' : 'Clientes y centros' }} · {{ ['queued'=>'En cola','processing'=>'Procesando','completed'=>'Completado','completed_with_observations'=>'Completado con observaciones','failed'=>'Fallido'][$run->status] ?? $run->status }}
+    {{ $run->created_at->format('d/m/Y H:i') }} · {{ ['histories'=>'Historiales y equipos', 'contracts'=>'Contratos y equipos', 'catalogs'=>'Clientes y centros'][$run->operation] ?? $run->operation }} · {{ ['queued'=>'En cola','processing'=>'Procesando','completed'=>'Completado','completed_with_observations'=>'Completado con observaciones','failed'=>'Fallido'][$run->status] ?? $run->status }}
    </summary>
    <p class="dm-help">Referencia: {{ $run->id }}</p>
    @if(in_array($run->status,['queued','processing'],true))<p role="status">El proceso se ejecuta en segundo plano. El resultado se actualiza automáticamente.</p>@endif

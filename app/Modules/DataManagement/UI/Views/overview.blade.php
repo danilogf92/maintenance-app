@@ -4,6 +4,7 @@
  <div class="dm-card"><span>{{ $label }}</span><strong>{{ number_format($value,0,',','.') }}</strong></div>
  @endforeach
 </div>
+@include('data-management::readiness')
 <div class="dm-grid">
  <section class="dm-panel"><h3>Diagnóstico de origen</h3>
   @if($inventory)<p><strong>Ejecución:</strong> {{ $inventory['run_id'] }}</p><p class="dm-path">{{ $inventory['source'] }}</p><p>Revisado: {{ $inventory['loaded_at'] }}</p>
@@ -22,7 +23,4 @@
   <button type="button" class="dm-link" wire:click="selectTab('mappings')">Revisar correspondencias →</button>
  </section>
 </div>
-<section class="dm-panel"><h3>Estado de las acciones de carga</h3><p>Disponible: clientes, centros e historiales QC/RC en cola, con control de duplicados, asignaciones verificadas y resultado descargable.</p>
- <button type="button" class="dm-link" wire:click="selectTab('imports')">Preparar y cargar clientes y centros →</button>
- <div class="dm-actions-status"><span><strong>Update</strong> · Pendiente de adaptar y validar la carga.</span><span><strong>Erase</strong> · Pendiente de definir el borrado según dependencias.</span><span><strong>Seed</strong> · Pendiente de validar la reconstrucción.</span></div>
-</section>
+<section class="dm-panel"><h3>Operaciones generales</h3><p>Los tres botones principales procesan la importación disponible, el vaciado y la generación de seeders. Cada ejecución conserva resultado y errores. Las fuentes sin adaptador siguen pendientes y se identifican en el resumen.</p></section>

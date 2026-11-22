@@ -6,7 +6,7 @@ class SchemaReview
 {
     public function metadata(): array
     {
-        $key = 'data-management-schema-11.64.0-'.hash('sha256', (string)config('database.default').':'.config('database.connections.'.config('database.default').'.database'));
+        $key = 'data-management-schema-11.65.0-'.hash('sha256', (string)config('database.default').':'.config('database.connections.'.config('database.default').'.database'));
         return Cache::remember($key, 3600, function () {
             $result = [];
             foreach (Entities::all() as $table => $label) {

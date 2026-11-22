@@ -1,5 +1,6 @@
-<section class="ops-page flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden" x-data="{}">
+<section class="ops-page protocols-page flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden" x-data="{}">
     @include('components.record-editor.view-settings-styles')
+    @include('maintenance-protocols::heading')
     @include('maintenance-protocols::toolbar')
     <x-record-editor.delete-confirmation :open="$confirmDelete" :record-name="$recordDeletionName" />
     @if(session('error'))<div class="ops-error" role="alert">{{ session('error') }}</div>@endif

@@ -27,3 +27,5 @@
 .dark .dm-tags code,.dark .dm-actions-status span{background:#252238;border-color:#574973}.dark .dm-help,.dark .dm-intro p,.dark .dm-card span,.dark .dm-table small{color:#A8B2C3}
 .dark .dm-card strong,.dark .dm-link{color:#C5B8F0}.dark .dm-feedback{background:#18342A;color:#B7E1C8}.dark .dm-errors{background:#3C2027;color:#F1BABF}
 @media(max-width:900px){.dm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dm-grid{grid-template-columns:1fr}.dm-toolbar,.dm-toolbar-actions{align-items:stretch}.dm-label{min-width:0;flex:1}.dm-table-wrap{max-height:60vh}}
+
+.dm-primary-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.dm-erase-confirm{padding:18px;border:1px solid #B83035;border-radius:12px;margin:16px 0}.dm-erase-confirm input{display:block;width:100%;max-width:340px;margin:10px 0}.dm-next-action{padding:14px;border-left:4px solid #5B4DB1;background:#F3F0FA;color:#20242A}.dm-operation-details{margin-top:16px}.dm-operation-details dl>div{display:flex;gap:12px;flex-wrap:wrap}.dm-operation-details dt{font-weight:600}

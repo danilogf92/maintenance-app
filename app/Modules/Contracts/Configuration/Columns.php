@@ -6,7 +6,7 @@ class Columns
 {
     public static function columns(): array
     {
-        return ['name' => 'Contrato', 'number' => 'Número', 'client' => 'Cliente', 'status' => 'Estado', 'equipment' => 'Equipos'];
+        return ['name' => 'Contrato', 'number' => 'Número', 'client' => 'Cliente', 'status' => 'Estado', 'equipment' => 'Equipos con cobertura'];
     }
 
     public static function views(): array

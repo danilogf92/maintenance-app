@@ -8,12 +8,16 @@ class CatalogRecord
     {
         $identity = ['entity' => $entity, 'source_table' => $source['ninox_table'], 'source_id' => (string)$source['ninox_id']];
         $hash = hash('sha256', json_encode($source, JSON_THROW_ON_ERROR));
+        $review = $entity === 'institutions' ? app(ImportIdentity::class)->institution($source) : null;
         $existing = DataSourceRecord::where($identity)->lockForUpdate()->first();
         if ($existing) {
-            return ['status' => $existing->source_hash === $hash && DB::table($entity)->where('id', $existing->record_id)->exists() ? 'existing' : 'conflict', 'issues' => []];
+            $record = DB::table($entity)->where('id', $existing->record_id)->first();
+            $same = $existing->source_hash === $hash && $record;
+            return ['status' => $same ? 'existing' : 'conflict',
+                'issues' => $same && $review ? app(ImportIdentity::class)->unresolved($review, $record, ['name' => 'name']) : []];
         }
         $isClient = $entity === 'clients';
-        $name = $source[$isClient ? 'client_name_or_business_name' : 'name'] ?? null;
+        $name = $review['name'] ?? $source[$isClient ? 'client_name_or_business_name' : 'name'] ?? null;
         if (!is_string($name) || trim($name) === '' || mb_strlen(trim($name)) > ($isClient ? 160 : 255)) {
             return ['status' => 'rejected', 'issues' => [['severity' => 'error', 'code' => 'name_invalid', 'field' => $isClient ? 'client_name_or_business_name' : 'name', 'message' => 'Nombre ausente o demasiado largo. Registro sin importar.']]];
         }
@@ -22,7 +26,7 @@ class CatalogRecord
         $rules = $isClient ? ['tax_id' => 'nullable|string|max:40', 'email' => 'nullable|email|max:160', 'phone' => 'nullable|string|max:40', 'address' => 'nullable|string|max:240']
             : ['address' => 'nullable|string|max:10000'];
         $fields = $isClient ? ['tax_id' => 'ruc_or_identification', 'email' => 'billing_email', 'phone' => 'phone', 'address' => 'address'] : ['address' => 'address'];
-        $issues = [];
+        $issues = $review['issues'] ?? [];
         foreach ($fields as $target => $field) {
             $value = $source[$field] ?? null;
             if ($value === '') { $value = null; }

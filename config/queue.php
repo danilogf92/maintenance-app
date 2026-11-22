@@ -40,7 +40,7 @@ return [
             'connection' => env('DB_QUEUE_CONNECTION'),
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
-            'retry_after' => max(300, (int) env('DB_QUEUE_RETRY_AFTER', 300)),
+            'retry_after' => max(1200, (int) env('DB_QUEUE_RETRY_AFTER', 1200)),
             'after_commit' => false,
         ],
 

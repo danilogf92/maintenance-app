@@ -16,3 +16,6 @@ foreach (array_keys(\App\Modules\Workflow\Configuration\Modules::all()) as $modu
     Route::get('/operations/'.str_replace('_', '-', $module), match ($module) { 'clients' => \App\Modules\Clients\UI\ClientPage::class, 'equipment' => \App\Modules\Equipment\UI\EquipmentPage::class, 'tickets' => \App\Modules\Tickets\UI\TicketPage::class, 'services' => \App\Modules\Services\UI\ServicePage::class, 'activities' => \App\Modules\Activities\UI\ActivityPage::class, 'technical_reports' => \App\Modules\TechnicalReports\UI\TechnicalReportPage::class, default => \App\Modules\Workflow\UI\OperationsPage::class })
         ->defaults('module', $module)->middleware('auth')->name('operations.'.$module);
 }
+
+Route::get('/operations/services/{service}/detail-files/{file}', \App\Modules\Services\UI\Controllers\DetailFileController::class)
+    ->whereNumber('service')->whereNumber('file')->middleware(['auth','throttle:60,1'])->name('services.detail-file');

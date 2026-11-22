@@ -18,6 +18,7 @@ function Run-Docker {
 }
 Run-Docker version
 if (-not (Test-Path '.env')) { Copy-Item '.env.example' '.env' }
+& (Join-Path $projectRoot 'data/ConectarOrigen.ps1')
 Run-Docker compose build app
 Run-Docker compose up -d mariadb
 Run-Docker compose run --rm app composer install --no-interaction --prefer-dist

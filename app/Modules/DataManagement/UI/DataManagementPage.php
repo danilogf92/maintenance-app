@@ -10,7 +10,7 @@ use Livewire\Attributes\Locked;
 use Livewire\WithFileUploads;
 class DataManagementPage extends Page
 {
-    use WithFileUploads;
+    use WithFileUploads, ManagesOperations;
     protected static string|\UnitEnum|null $navigationGroup = 'Configuración';
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-circle-stack';
     protected static ?string $navigationLabel = 'Gestión de datos';
@@ -98,6 +98,13 @@ class DataManagementPage extends Page
         $run = app(StartEquipmentHistoryImport::class)->execute(); $this->tab = 'imports'; $this->reloadMappings();
         $this->feedback = 'Historiales enviados a la cola. El resultado indicará qué equipos se vincularon y cuáles requieren revisión. Referencia: '.$run->id;
     }
+    public function startContractImport(): void
+    {
+        Permissions::authorize('manage'); $this->resetValidation(); $this->feedback = '';
+        $run = app(\App\Modules\DataManagement\Actions\StartContractImport::class)->execute();
+        $this->tab = 'imports'; $this->reloadMappings();
+        $this->feedback = 'Contratos enviados a la cola. Revisa el resultado y confirma la cobertura individual de los equipos. Referencia: '.$run->id;
+    }
     protected function getViewData(): array
     {
         Permissions::authorize(); $inventory = app(InventoryStore::class)->current();
@@ -108,14 +115,25 @@ class DataManagementPage extends Page
         $savedTargets = array_map(fn ($source) => app(MappingStore::class)->resolve($source['name'], $savedMappings), $inventory['tables'] ?? []);
         $relations = $this->tab === 'relations' ? app(SchemaReview::class)->relations(array_values(array_filter($savedTargets))) : [];
         $prepared = null; $preparedError = ''; $historyPrepared = null; $historyError = '';
+        $contractPrepared = null; $contractError = '';
         if ($this->tab === 'imports') {
             try { $prepared = app(CatalogPackage::class)->latest(false); }
             catch (\Illuminate\Validation\ValidationException $e) { $preparedError = $e->validator->errors()->first(); }
             try { $historyPrepared = app(EquipmentHistoryPackage::class)->latest(false); }
             catch (\Illuminate\Validation\ValidationException $e) { $historyError = $e->validator->errors()->first(); }
+            try { $contractPrepared = app(\App\Modules\DataManagement\Support\ContractPackage::class)->latest(false); }
+            catch (\Illuminate\Validation\ValidationException $e) { $contractError = $e->validator->errors()->first(); }
         }
         $importRuns = $this->tab === 'imports' ? DataImportRun::latest()->get() : collect();
-        return compact('inventory', 'rows', 'visibleRows', 'selectedRow', 'relations', 'prepared', 'preparedError', 'historyPrepared', 'historyError', 'importRuns')
-            + ['targets' => app(SchemaReview::class)->metadata(), 'canManage' => Permissions::allows('manage')];
+        $readiness = $this->tab === 'overview' ? app(\App\Modules\DataManagement\Queries\OperationalReadiness::class)->execute($inventory ?? []) : [];
+        $operationRuns = auth()->user()->hasRole('SuperAdmin') ? \App\Modules\DataManagement\Models\DataOperation::latest()->get() : collect();
+        $updateResults = app(\App\Modules\DataManagement\Operations\UpdateResults::class)->all();
+        $protectedAccount = null;
+        try { $protectedAccount = app(\App\Modules\DataManagement\Operations\ProtectedAccount::class)->get(); }
+        catch (\Illuminate\Validation\ValidationException) { }
+        $superAdminOptions = auth()->user()->hasRole('SuperAdmin') ? \App\Models\User::role('SuperAdmin')->where('is_active', true)->get() : collect();
+        return compact('inventory', 'rows', 'visibleRows', 'selectedRow', 'relations', 'prepared', 'preparedError', 'historyPrepared', 'historyError', 'contractPrepared', 'contractError', 'importRuns', 'readiness')
+            + compact('operationRuns', 'updateResults', 'protectedAccount', 'superAdminOptions') + ['targets' => app(SchemaReview::class)->metadata(), 'canManage' => Permissions::allows('manage'),
+                'canImportContracts' => Permissions::allows('manage') && \App\Modules\Contracts\Configuration\Permissions::allows('manage')];
     }
 }

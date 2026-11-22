@@ -27,7 +27,7 @@ class DataManagementTest extends TestCase
     public function test_admin_section_shows_real_inventory_separately_from_database_and_relationship_schema(): void
     {
         $this->saveInventory();
-        $this->get('/admin/gestion-de-datos')->assertOk()->assertSee('Gestión de datos')->assertSee('37')->assertSee('7.346')->assertSee('2.898')->assertSee('Fase de revisión');
+        $this->get('/admin/gestion-de-datos')->assertOk()->assertSee('Gestión de datos')->assertSee('37')->assertSee('7.346')->assertSee('2.898')->assertSee('Importar datos')->assertSee('Opciones avanzadas');
         $page = Livewire::test(DataManagementPage::class)->call('selectTab', 'mappings')->assertSee('Registros en BD')->assertSee('Clientes');
         $inventory = $this->inventory(); $client = collect($inventory['tables'])->firstWhere('name', 'Clientes');
         $page->call('selectSource', SourceName::key($client))->assertSee('client_name_or_business_name')->assertSee('tax_id');

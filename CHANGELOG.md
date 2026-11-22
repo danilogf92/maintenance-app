@@ -1,3 +1,78 @@
+# v11.69.0 · 25 de octubre de 2026
+
+- Corrección de la superposición de Pasos pendientes: acciones de texto separadas de la navegación por iconos.
+- Protocolos con cabecera de conteos reales, columnas adaptadas, textos completos y ceros visibles.
+- Conteo de adjuntos por protocolo y acción Todas las columnas.
+- Ficha lateral de lectura con campos multilínea y ficha completa independiente con controles de búsqueda/expansión/impresión.
+- Instrucciones, rangos, texto de informe, relaciones recibidas y archivos accesibles con sus permisos existentes.
+- Pendientes buscables y agrupados por protocolo de origen; sin vínculos inventados.
+- Navegación lateral compacta con apertura de una sección a la vez.
+- Sin cambios de esquema ni procesos de importación; se conserva v11.68.1.
+
+# v11.68.1 · 25 de octubre de 2026
+
+- Centros médicos con nombre ausente o fuera de formato se cargan mediante etiqueta provisional por ID de origen.
+- Contratos con identidad incompleta se cargan inactivos, señalando número/nombre provisional y conservando campos válidos.
+- Trazabilidad cifrada completa, advertencias por campo, repetición idempotente y conservación de correcciones locales.
+- CargarPendientes.cmd / data:import-pending inicia el flujo normal con el SuperAdmin activo protegido; impide operaciones simultáneas.
+- Compatibilidad de las advertencias estructuradas con la carga antigua por paquetes de contratos.
+- Mantiene LB/OE/WB, los lotes, la continuación y la interfaz de v11.68.0.
+
+# v11.68.0 · 25 de octubre de 2026
+
+- Renovación visual del panel admin en verde petróleo y menta; estilos limitados al panel administrativo.
+- Inicio propio con accesos y conteos autorizados, estado real de la última operación para SuperAdmin.
+- Menú agrupado, retorno a la aplicación, tablas y campos consistentes, modos claro/oscuro y reglas móviles.
+- Formularios de usuarios por secciones, roles con cantidad de permisos, marca con logo y colores con muestras.
+- Gestión de datos con tres tarjetas de acciones, barra de avance y estados del historial; conserva confirmaciones, descarga de resultados y reanudación.
+- No modifica permisos, datos, procesos de importación ni esquema de BD. Instalador con un comando, sin respaldos automáticos.
+
+# v11.67.0 · Detalle técnico e importación por lotes
+
+- Importadores LB/OE/WB con vínculo explícito a bitácoras, payload cifrado y detección de conflictos.
+- Componentes y recomendaciones visibles por servicio y en informes nuevos.
+- Originales privados y vistas previas de fotografías.
+- Trabajos de hasta 20 registros con checkpoint atómico, progreso y continuación.
+- Preparación sin duplicar todos los adjuntos ni recorrer exportaciones completas/básicas.
+- Auditor CMD actualizado e integrado en la raíz del proyecto.
+- Actualizador con manifiesto alternativo incluido en files/MANIFEST.json, sin generar copias de datos.
+
+# v11.66.2 · Seed directo
+
+- Seed de datos crea fichas y relaciones de ejemplo directamente en la base.
+- Claves SEED- estables, transacción única y resumen guardado con los cambios.
+- Conserva fichas existentes, ediciones y el SuperAdmin protegido.
+- Las nuevas ejecuciones no exportan un ZIP para aplicarlo después.
+- Se retira la llamada automática a data:prepare del actualizador.
+- Se conserva el historial y la reconstrucción explícita de paquetes anteriores.
+
+# v11.66.1 — Generación de Seed y diagnóstico
+
+- Excluir carpetas privadas de trabajo antes de recorrerlas.
+- No seguir enlaces simbólicos; indicar disco y ruta en los errores del inventario.
+- Registrar la excepción original y conservar el resumen de lectura si falla Seed.
+- Mantener el actualizador de un comando, sin respaldos ni cargas automáticas de datos de negocio.
+
+# v11.66.0 — Operaciones generales y resultados
+
+- Tres botones principales: Importar datos, Borrar datos y Seed de datos, con ejecución en cola.
+- Lectura directa de DataSanitized desde la carpeta de Windows conectada al contenedor en solo lectura.
+- Importación ordenada con adaptadores existentes; fuentes no soportadas y rechazos visibles sin falsas cargas completas.
+- Borrado transaccional según claves foráneas, conservando la cuenta protegida, su institución, Google y autorización base.
+- Seeder cifrado con datos reales, migraciones, archivos e instalador; reconstrucción validada después del vaciado.
+- Resumen y ZIP por operación; historial de actualizaciones con etapas, archivos y fallos.
+- La actualización de código deja de importar datos de negocio automáticamente.
+- Historial anterior conservado; nuevos resúmenes Markdown para cargas anteriores.
+
+# v11.65.0 — Contratos importados y cobertura por confirmar
+
+- Carga en cola de Contratos D y Equipos Asociados a Contrato DB desde la carpeta configurada.
+- Contratos nuevos inactivos para revisión, número y nombre originales, cliente resuelto por ID de origen.
+- Asociaciones separadas de las coberturas: meses y frecuencia por equipo confirmados explícitamente.
+- Resumen de pendientes con cantidades actuales de la base de datos.
+- Conflictos por cambios de origen y correspondencias contradictorias sin sobrescritura silenciosa.
+- Se conserva el .gitignore corregido y el funcionamiento sin paginación.
+
 ## v11.49.0 — Logo y favicon del proyecto
 
 Nueva identidad de Maintenance APP: marca M en azul, blanco y turquesa; versiones horizontales clara/oscura, iconos PNG y favicon ICO de varios tamaños. Integrado en portada, login, aplicación y Admin. Se respetan los logos corporativos configurados. No se alteran los logos capturados en los informes.

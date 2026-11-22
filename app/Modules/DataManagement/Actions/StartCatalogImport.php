@@ -10,6 +10,7 @@ class StartCatalogImport
 {
     protected function reader(): CatalogPackage { return app(CatalogPackage::class); }
     protected function operation(): string { return 'catalogs'; }
+    protected function prepareCommand(): string { return 'PrepararClientes.cmd'; }
     protected function configureMappings(array $package): void {}
     protected function dispatch(string $id): void { ImportCatalogPackage::dispatch($id)->afterCommit(); }
     public function execute(): DataImportRun
@@ -17,8 +18,9 @@ class StartCatalogImport
         Permissions::authorize('manage');
         return Cache::lock('data-management-start-catalog', 30)->block(3, function () {
             $reader = $this->reader(); $package = $reader->latest();
-            if (!$package) { $reader->invalid('No hay un paquete preparado para esta carga. Ejecuta '.($this->operation()==='histories' ? 'data/PrepararHistoriales.cmd' : 'data/PrepararClientes.cmd').'.'); }
-            if (DataImportRun::whereIn('status', ['queued', 'processing'])->exists()) { $reader->invalid('Ya hay una carga pendiente o en ejecución. Espera su resultado.'); }
+            if (!$package) { $reader->invalid('No hay un paquete preparado para esta carga. Ejecuta data/'.$this->prepareCommand().'.'); }
+            if (DataImportRun::whereIn('status', ['queued', 'processing'])->exists()
+                || \App\Modules\DataManagement\Models\DataOperation::whereNull('finished_at')->exists()) { $reader->invalid('Ya hay una carga pendiente o en ejecución. Espera su resultado.'); }
             $this->configureMappings($package); $store = app(MappingStore::class); $mappings = $store->read();
             foreach ($package['tables'] as $entity => $table) {
                 if ($store->resolve($table['source_name'], $mappings) !== $entity) { $reader->invalid('Revisa y guarda la correspondencia de '.$table['source_name'].' → '.$entity.'.'); }
@@ -37,7 +39,8 @@ class StartCatalogImport
                 throw $e;
             }
             $run = DB::transaction(function () use ($id, $package) {
-                $run = DataImportRun::create(['id' => $id, 'operation' => $this->operation(), 'status' => 'queued', 'requested_by' => auth()->id(), 'package_id' => $package['id'], 'summary' => [], 'issues' => []]);
+                $run = DataImportRun::create(['id' => $id, 'operation' => $this->operation(), 'status' => 'queued', 'requested_by' => auth()->id(), 'package_id' => $package['id'], 'summary' => [], 'issues' => [],
+                    'context' => ['actor' => auth()->user()->email, 'version' => trim(file_get_contents(base_path('VERSION'))), 'source' => $package['directory']]]);
                 $this->dispatch($id);
                 return $run;
             });
