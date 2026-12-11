@@ -2,6 +2,8 @@
  <article class="dm-action-card">
   <span class="admin-shortcut-icon admin-tone-mint"><x-filament::icon icon="heroicon-o-arrow-up-tray" /></span>
   <h4>Trae tus datos</h4><p>Carga la información de la carpeta conectada y revisa el avance.</p>
+  <x-filament::button wire:click="startOperation('import', true)" wire:loading.attr="disabled" :disabled="$busy" outlined>Importar equipos e historiales</x-filament::button>
+  <x-filament::button wire:click="startOperation('import', false, true)" wire:loading.attr="disabled" :disabled="$busy" outlined>Importar informes y detalles de Ninox</x-filament::button>
   <x-filament::button wire:click="startOperation('import')" wire:loading.attr="disabled" :disabled="$busy" icon="heroicon-o-arrow-up-tray">Importar datos</x-filament::button>
  </article>
  <article class="dm-action-card">

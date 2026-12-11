@@ -6,10 +6,13 @@ use Illuminate\Support\Facades\{Crypt, DB};
 
 class ImportServiceDetail
 {
-    public function execute(string $code, array $row, string $directory, int $actor): array
+    public function execute(string $code, array $row, string $directory, int $actor, ?string $activityParent = null): array
     {
         $identity = ['source_table' => $code, 'source_id' => (string) $row['ninox_id']];
         $entity = DetailFields::ENTITIES[$code]; $normalized = app(DetailFields::class)->normalize($code, $row);
+        if ($code === 'LB' && $normalized['parent'] === null) {
+            $normalized['parent'] = $activityParent;
+        }
         $hash = hash('sha256', json_encode($row, JSON_THROW_ON_ERROR));
         $import = DB::table('service_detail_imports')->where($identity)->lockForUpdate()->first();
         if ($import && $import->source_hash !== $hash) { return $this->result('conflict', ['source_conflict']); }
@@ -62,7 +65,7 @@ class ImportServiceDetail
         }
         $record = DB::table($entity)->where('id', $recordId)->first();
         DB::table('service_detail_imports')->where('id', $import->id)->update(['record_id' => $recordId,
-            'service_id' => $service->service_id, 'issues' => json_encode(array_values(array_unique($issues))),
+            'service_id' => $service->service_id, 'parent_source_id' => $normalized['parent'], 'issues' => json_encode(array_values(array_unique($issues))),
             'applied_hash' => $this->fingerprint($record, array_keys($values)), 'updated_at' => now()]);
         return $this->result($status, $issues, $metadataCreated);
     }

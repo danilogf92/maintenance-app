@@ -20,6 +20,7 @@ class Fields
             'priority' => ['label' => 'Prioridad', 'type' => 'priority', 'required' => true],
             'status' => ['label' => 'Estado', 'type' => 'status', 'required' => true],
             'opened_at' => ['label' => 'Fecha de apertura', 'type' => 'datetime-local', 'required' => true],
+            'due_at' => ['label' => 'Fecha y hora compromiso', 'type' => 'datetime-local'],
             'equipment_id' => ['label' => 'Equipo', 'type' => 'equipment', 'required' => true],
             'technician_id' => ['label' => 'Técnico asignado', 'type' => 'technicians', 'required' => true]];
     }
@@ -35,7 +36,8 @@ class Fields
             Textarea::make('description')->label('Descripción')->maxLength(5000),
             Select::make('priority')->label('Prioridad')->options(['low' => 'Baja', 'normal' => 'Normal', 'high' => 'Alta', 'urgent' => 'Urgente'])->default('normal')->required(),
             Select::make('status')->label('Estado')->options(fn ($record) => $record?->ninoxImport()->exists() ? self::statuses() : array_diff_key(self::statuses(), ['historical'=>true]))->default('open')->required(),
-            DateTimePicker::make('opened_at')->label('Fecha de apertura')->default(now())->required()];
+            DateTimePicker::make('opened_at')->label('Fecha de apertura')->default(now())->required(),
+            DateTimePicker::make('due_at')->label('Fecha y hora compromiso')];
     }
 
     public static function statuses(): array

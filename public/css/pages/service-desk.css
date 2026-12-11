@@ -1,0 +1,66 @@
+.service-desk {
+    height: 100%;
+    overflow: auto;
+    padding: clamp(.75rem, 2vw, 1.5rem);
+    --desk-border: #d8e2eb;
+    --desk-surface: #fff;
+    --desk-hover: #f1f5f9;
+}
+.dark .service-desk {
+    --desk-border: #334155;
+    --desk-surface: #111c2c;
+    --desk-hover: #1e293b;
+}
+.service-desk-header,
+.service-desk-grid {
+    max-width: 90rem;
+    margin-inline: auto;
+}
+.service-desk-grid {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+}
+.service-desk-panel {
+    min-width: 0;
+    border: 1px solid var(--desk-border);
+    border-radius: .9rem;
+    background: var(--desk-surface);
+    scroll-margin-top: .75rem;
+}
+.service-desk a:focus-visible,
+.service-desk button:focus-visible,
+.service-desk-panel:focus-visible {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: 2px;
+}
+.service-desk-ticket {
+    display: block;
+    width: 100%;
+    text-align: start;
+    border: 1px solid var(--desk-border);
+    border-radius: .6rem;
+    padding: .65rem .75rem;
+}
+.service-desk-ticket:hover,
+.service-desk-ticket[aria-pressed="true"] {
+    background: var(--desk-hover);
+}
+.service-desk-ticket[aria-pressed="true"] {
+    box-shadow: inset 3px 0 var(--ui-primary);
+}
+.service-desk :is(input[type="search"], select) {
+    background: var(--desk-surface);
+    color: inherit;
+    border: 1px solid var(--desk-border);
+    min-height: 2.75rem;
+}
+.service-desk :is(a, button).inline-flex {
+    min-height: 2.75rem;
+}
+@media (min-width: 64rem) {
+    .service-desk-grid {
+        grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+    }
+}

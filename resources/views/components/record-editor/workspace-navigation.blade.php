@@ -24,7 +24,7 @@
     </div>
     @isset($actions)<div class="ops-context-actions">{{ $actions }}</div>@endisset
     <div class="ops-view-nav" aria-label="Navegación de registros">
-        <button type="button" class="ops-record-print" title="Imprimir" aria-label="Imprimir" @click="window.print()"><x-ui.icon name="printer" /></button>
+        <button type="button" class="ops-record-print" title="Imprimir" aria-label="Imprimir" @click="await $wire.setFullTableForPrint(true); try { await $nextTick(); window.print(); } finally { await $wire.setFullTableForPrint(false); }" wire:loading.attr="disabled" wire:target="setFullTableForPrint"><x-ui.icon name="printer" /></button>
         @isset($delete){{ $delete }}@endisset
         @isset($create){{ $create }}@endisset
         <span class="ops-tool-separator" aria-hidden="true"></span>

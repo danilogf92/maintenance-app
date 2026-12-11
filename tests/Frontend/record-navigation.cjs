@@ -10,8 +10,16 @@ const expression = source.match(/x-data="([\s\S]*?)">/)[1];
 const data = vm.runInNewContext('(' + expression + ')');
 const requests = [];
 let pending;
-data.$el = {closest: () => ({querySelectorAll: () =>
-    [11, 12, 13].map(id => ({dataset: {recordId: String(id)}}))})};
+data.$el = {closest: () => ({
+    querySelector(selector) {
+        if (selector !== '[data-table-navigation]') return null;
+        const current = data.$wire.editingId;
+        return {dataset: {tableNavigation: JSON.stringify({
+            first: 11, last: 13, next: current < 13 ? current + 1 : null,
+            previous: current > 11 ? current - 1 : null,
+        })}};
+    },
+})};
 data.$wire = {
     editingId: 11, formOpen: true,
     closeForm() { assert.fail('Navigation must not close and reopen the editor'); },

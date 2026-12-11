@@ -16,7 +16,7 @@ class RunImportBatch
         while ($progress['phase'] < count($order)) {
             $code = $order[$progress['phase']];
             if ($code === 'GBHB' && (isset($manifest['groups']['GB']) || isset($manifest['groups']['HB']))) { break; }
-            if (isset($manifest['groups'][$code])) { break; }
+            if (isset($manifest['groups'][$code]['entity'])) { break; }
             $progress['phase']++;
         }
         if ($progress['phase'] >= count($order)) { app(FinishImport::class)->execute($run); return true; }

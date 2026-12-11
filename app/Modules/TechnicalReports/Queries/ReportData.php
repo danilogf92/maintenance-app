@@ -26,8 +26,15 @@ class ReportData
                 $photos[] = ['src' => $image, 'caption' => $activity->code.' · Foto '.($index + 1)];
             }
 
-            return ['description' => $activity->description, 'result' => $activity->result ?? '', 'photos' => $photos];
+            $step = $activity->protocol_snapshot ?? [];
+
+            return ['description' => $activity->description, 'result' => $activity->result ?? '', 'photos' => $photos,
+                'protocol_step' => array_intersect_key($step, array_flip(['protocol_name', 'protocol_code', 'version', 'step_number', 'range']))];
         })->all();
+
+        $protocols = $service->protocolApplications()->orderBy('id')->get(['id', 'snapshot'])
+            ->map(fn ($application) => array_intersect_key($application->snapshot ?? [], array_flip(['name', 'code', 'version', 'step_count'])))
+            ->all();
 
         $detailData = app(ServiceDetailData::class);
         $components = $detailData->components($service->id, $size);
@@ -44,7 +51,7 @@ class ReportData
             'institution' => $equipment->institution->only(['name', 'city', 'contact_email', 'contact_phone']),
             'client' => $equipment->client->only(['name', 'tax_id', 'address', 'email', 'phone']),
             'equipment' => $equipmentData,
-            'technician' => ['name' => $service->technician->name], 'activities' => $rows, 'components' => $components, 'parts' => [],
+            'technician' => ['name' => $service->technician->name], 'activities' => $rows, 'protocols' => $protocols, 'components' => $components, 'parts' => [],
             'recommendations' => [...array_values(array_filter(preg_split('/\R/', $service->recommendations ?? ''), fn ($text) => trim($text) !== '')), ...$detailData->recommendations($service->id)]];
     }
 }

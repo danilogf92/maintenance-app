@@ -13,7 +13,14 @@ class ImportEquipment
             $hash=hash('sha256',json_encode($source,JSON_THROW_ON_ERROR));
             $identity=['source_table'=>$source['ninox_table'],'source_id'=>$source['ninox_id']];
             $import=ReceivedEquipment::where($identity)->lockForUpdate()->first();
-            if ($import) { return $import->source_hash===$hash && $import->equipment()->exists() ? 'existing' : 'conflicts'; }
+            if ($import) {
+                $equipment = $import->equipment()->lockForUpdate()->first();
+                if (!$equipment || $import->source_hash !== $hash) {
+                    return 'conflicts';
+                }
+                app(ReceivedAssignment::class)->apply($equipment, $source);
+                return 'existing';
+            }
             $brandMap=NinoxCatalogImport::where('catalog','brands')->where('ninox_id',(string)($source['brand_id'] ?? ''))->first();
             $modelMap=NinoxCatalogImport::where('catalog','equipment_models')->where('ninox_id',(string)($source['model_id'] ?? ''))->first();
             $brand=$brandMap ? Brand::find($brandMap->record_id) : null;
@@ -23,6 +30,7 @@ class ImportEquipment
                 'serial'=>$source['serial_number'] ?? null, 'brand_id'=>$brand?->id,'brand'=>$brand?->name,
                 'equipment_model_id'=>$model?->id,'model'=>$model?->name,'client_id'=>null,'institution_id'=>null,
                 'status'=>'unknown','lock_version'=>1]);
+            app(ReceivedAssignment::class)->apply($equipment, $source);
             ReceivedEquipment::create([...$identity,'equipment_id'=>$equipment->id,'source_hash'=>$hash,'payload'=>$source]);
             return 'created';
         });

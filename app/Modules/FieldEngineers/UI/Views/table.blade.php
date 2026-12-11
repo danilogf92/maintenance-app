@@ -7,7 +7,7 @@
 </tr></thead>
 @foreach($tableGroups as $group)
 <x-record-editor.group-body :group="$group" :column="$tableGroup" :label="$availableColumns[$tableGroup] ?? ''" :span="count($visibleColumns)" :view-id="$currentViewId">
-@foreach($group['items'] as $item)
+@foreach($group['visibleItems'] as $item)
 <tr x-show.important="!grouped || expanded" @if($group['label'] !== null) x-cloak @endif wire:ignore.self wire:key="engineer-{{ $item->id }}" wire:click="edit({{ $item->id }})" class="ops-record-row cursor-pointer" data-record-id="{{ $item->id }}" :class="{'ops-record-selected': $wire.formOpen && Number($wire.editingId) === {{ $item->id }}}" :aria-selected="$wire.formOpen && Number($wire.editingId) === {{ $item->id }} ? 'true' : 'false'" tabindex="0" @keydown.enter="$wire.edit({{ $item->id }})">
 @foreach($visibleColumns as $column)
 <td wire:key="cell-{{ $item->id }}-{{ $column }}" data-label="{{ $availableColumns[$column] ?? $column }}">
@@ -20,4 +20,4 @@
 </x-record-editor.group-body>
 @endforeach
 @if($items->isEmpty())<tbody><tr><td colspan="{{ count($visibleColumns) }}" class="ops-empty">No se encontraron registros.</td></tr></tbody>@endif
-</table><div class="ops-record-count">{{ $items->count() }} registro(s) en esta vista</div></div>
+</table><div class="ops-record-count" data-table-navigation="{{ json_encode($tableNavigation) }}">{{ $items->count() }} registro(s) en esta vista</div></div>

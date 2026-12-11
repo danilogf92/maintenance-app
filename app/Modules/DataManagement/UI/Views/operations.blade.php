@@ -18,6 +18,11 @@
    <details class="dm-panel dm-run" wire:key="operation-{{ $operationRun->id }}" @if($loop->first) open @endif>
     @php
      $operationLabel = ['import'=>'Importar datos','erase'=>'Borrar datos','seed'=>'Seed de datos','seed_apply'=>'Aplicar seeder'][$operationRun->operation] ?? $operationRun->operation;
+     if ($operationRun->operation === 'import' && ($operationRun->context['equipment_only'] ?? false)) {
+      $operationLabel = 'Importar equipos e historiales';
+     } elseif ($operationRun->operation === 'import' && ($operationRun->context['activities_only'] ?? false)) {
+      $operationLabel = 'Importar informes y detalles de Ninox';
+     }
      $statusLabel = ['queued'=>'En cola','processing'=>'Procesando','completed'=>'Completado','completed_with_observations'=>'Completado con observaciones','failed'=>'Fallido'][$operationRun->status] ?? $operationRun->status;
     @endphp
     <summary class="dm-run-summary"><span><strong>{{ $operationLabel }}</strong><small>{{ $operationRun->created_at->format('d/m/Y · H:i') }}</small></span><span class="admin-status" data-state="{{ $operationRun->status }}">{{ $statusLabel }}</span></summary>

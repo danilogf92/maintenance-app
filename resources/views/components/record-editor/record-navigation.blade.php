@@ -4,15 +4,9 @@
         async openRecord(direction) {
             if (this.navigationBusy) return;
             const page = this.$el.closest('.ops-page');
-            const ids = Array.from(page.querySelectorAll('.ops-table-wrap tr[data-record-id]'))
-                .map(row => Number(row.dataset.recordId));
-            if (!ids.length) return;
-            const current = ids.indexOf(Number(this.$wire.editingId));
-            let index = 0;
-            if (direction === 'last') index = ids.length - 1;
-            else if (direction === 'next') index = current < 0 ? 0 : Math.min(current + 1, ids.length - 1);
-            else if (direction === 'previous') index = current < 0 ? ids.length - 1 : Math.max(current - 1, 0);
-            const targetId = ids[index];
+            const navigation = page.querySelector('[data-table-navigation]')?.dataset.tableNavigation;
+            const targetId = navigation ? JSON.parse(navigation)[direction] : null;
+            if (!targetId) return;
             if (this.$wire.formOpen && Number(this.$wire.editingId) === targetId) return;
             const selectedTabId = this.$wire.formOpen
                 ? page.querySelector('.ops-detail-panel [role=tab][aria-selected=true]')?.id

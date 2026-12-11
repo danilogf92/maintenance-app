@@ -10,7 +10,7 @@ class Modules
             'clients' => ['ui_icon' => 'briefcase', 'label' => 'Clientes', 'model' => \App\Modules\Clients\Models\Client::class, 'prefix' => 'CLI', 'icon' => 'heroicon-o-building-office'],
             'equipment' => ['ui_icon' => 'cpu', 'label' => 'Equipos', 'model' => \App\Modules\Equipment\Models\Equipment::class, 'prefix' => 'EQ', 'icon' => 'heroicon-o-cpu-chip'],
             'tickets' => ['ui_icon' => 'ticket', 'label' => 'Tickets', 'model' => \App\Modules\Tickets\Models\Ticket::class, 'prefix' => 'TK', 'icon' => 'heroicon-o-ticket'],
-            'services' => ['ui_icon' => 'wrench', 'label' => 'Servicios', 'model' => \App\Modules\Services\Models\Service::class, 'prefix' => 'SV', 'icon' => 'heroicon-o-wrench-screwdriver'],
+            'services' => ['ui_icon' => 'wrench', 'label' => 'Informes', 'model' => \App\Modules\Services\Models\Service::class, 'prefix' => 'SV', 'icon' => 'heroicon-o-wrench-screwdriver'],
             'activities' => ['ui_icon' => 'activity', 'label' => 'Actividades', 'model' => \App\Modules\Activities\Models\Activity::class, 'prefix' => 'AC', 'icon' => 'heroicon-o-clipboard-document-list'],
             'technical_reports' => ['ui_icon' => 'file-text', 'label' => 'Informes técnicos', 'model' => \App\Modules\TechnicalReports\Models\TechnicalReport::class, 'prefix' => 'IT', 'icon' => 'heroicon-o-document-text'],
         ];

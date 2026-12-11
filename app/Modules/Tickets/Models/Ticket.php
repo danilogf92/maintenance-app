@@ -11,7 +11,7 @@ class Ticket extends Model
 
     protected function casts(): array
     {
-        return ['opened_at' => 'datetime'];
+        return ['opened_at' => 'datetime', 'due_at' => 'datetime'];
     }
 
     public function fieldEngineers() { return $this->belongsToMany(\App\Modules\FieldEngineers\Models\FieldEngineer::class,'ticket_field_engineer')->withPivot('source_assignment_id'); }

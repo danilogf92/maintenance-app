@@ -15,7 +15,10 @@ class Fields
             'equipment_model_id' => ['label' => 'Modelo', 'type' => 'equipment_models'],
             'serial' => ['label' => 'Serie (puede repetirse)', 'type' => 'text', 'max' => 100],
             'status' => ['label' => 'Estado', 'type' => 'status', 'required' => true],
-            'client_id' => ['label' => 'Cliente propietario', 'type' => 'clients', 'required' => true],
+            'ninox_advisor_override' => ['label' => 'Asesor comercial', 'type' => 'ninox_advisor'],
+            'sales_advisor_id' => ['label' => 'Cuenta local del asesor', 'type' => 'advisor'],
+            'principal_component_id' => ['label' => 'Componente principal', 'type' => 'principal'],
+            'client_id' => ['label' => 'Cliente', 'type' => 'clients', 'required' => true],
             'institution_id' => ['label' => 'Institución', 'type' => 'institutions', 'required' => true],
             'location' => ['label' => 'Área / ubicación', 'type' => 'text', 'max' => 160]];
     }

@@ -2,18 +2,18 @@
 <aside wire:ignore.self x-show.important="$wire.formOpen" x-cloak
  class="ops-detail-panel {{ $editorPrefix }}-editor relative flex h-full min-h-0 shrink-0 flex-col border-l border-slate-200 bg-slate-50 text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
  :style="panelStyle()" style="{{ $editorLayoutStyle }}"
- x-data="{activeTab:@js(array_key_first($editorTabs)),relations:@js(collect($editorTabs)->mapWithKeys(fn($tab,$key)=>[$key=>$tab['relation'] ?? null])->all()),
+ x-data="{activeTab:@js(array_key_first($editorTabs)),relations:@js($editorTabRelations ?? collect($editorTabs)->mapWithKeys(fn($tab,$key)=>[$key=>$tab['relation'] ?? null])->all()),
  init(){this.$watch('$wire.editorSession',()=>this.activeTab=@js(array_key_first($editorTabs)));},
  isRelationTab(){return !!this.relations[this.activeTab];},
  async selectTab(key){this.activeTab=key;if(this.relations[key])await this.$wire.loadEditorRelation(this.relations[key]);}
  }"
  @keydown.escape.window="if ($wire.formOpen) $wire.closeForm()">
- <x-record-editor.record-form novalidate :style="'min-height:0;'"
+ <x-record-editor.record-form :manual-draft="$editorManualDraft ?? false" novalidate :style="'min-height:0;'"
   x-bind:style="{height:isRelationTab()?'auto':'100%',flex:isRelationTab()?'0 0 auto':'1 1 0%'}">
   <header class="record-editor-header">
    <x-record-editor.mobile-title :label="$editorLabel" :record-id="$editingId" />
    <x-record-editor.drawer-handle />
-   @if(!$canManage)<span class="record-editor-hint">Solo lectura</span>@endif
+   @if(!$canManage && empty($editorHideReadOnlyLabel))<span class="record-editor-hint">Solo lectura</span>@endif
    <x-record-editor.record-save-status />
    <x-record-editor.drawer-close />
   </header>
@@ -35,7 +35,7 @@
    <x-record-editor.validation-summary />
    @if(!empty($editorHintView))@include($editorHintView)@endif
    @error('lock_version')<button type="button" wire:click="cancel" class="record-editor-hint">Descartar cambios y cerrar</button>@enderror
-   @if($code)<p class="record-editor-hint" style="margin-bottom:16px">Código: {{ $code }}</p>@endif
+   @if($code)<p x-show="!@js($editorHideCodeOn ?? []).includes(activeTab)" class="record-editor-hint" style="margin-bottom:16px">Código: {{ $code }}</p>@endif
    @if(!$editingId && !empty($editorHint))<p class="record-editor-hint" style="margin-bottom:16px">{{ $editorHint }}</p>@endif
    @foreach($editorTabs as $key => $tab)
     @if(!isset($tab['relation']))
@@ -51,6 +51,7 @@
      </section>
      @endforeach
      @if(isset($tab['view']))@include($tab['view'])@endif
+    @if(!empty($tab['footer']))@include($tab['footer'])@endif
     </div>
     @endif
    @endforeach

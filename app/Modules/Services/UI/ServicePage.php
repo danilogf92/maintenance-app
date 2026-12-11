@@ -25,7 +25,12 @@ class ServicePage extends TabbedRecordPage
 
     protected function viewModule(): string { return 'services'; }
     protected function relatedModule(): string { return 'activities'; }
-    protected function relatedModules(): array { return ['activities', 'technical_reports', 'maintenance_protocols']; }
+    protected function relatedModules(): array { return ['activities', 'technical_reports', 'maintenance_protocols', 'source_details']; }
+
+    protected function relationPermissionModule(string $relation): string
+    {
+        return $relation === 'source_details' ? 'services' : parent::relationPermissionModule($relation);
+    }
     protected function defaultViews(): array { return Columns::views(); }
     protected function applyViewFilter(string $value): void { $this->statusFilter = $value; }
 

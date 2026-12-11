@@ -21,11 +21,11 @@ trait ManagesOperations
         $this->feedback = 'Cuenta protegida guardada. El borrado conservará esa identidad, aunque otro SuperAdmin lo solicite.';
     }
 
-    public function startOperation(string $operation): void
+    public function startOperation(string $operation, bool $equipmentOnly = false, bool $activitiesOnly = false): void
     {
         $this->resetValidation(); $this->feedback = '';
         abort_unless(in_array($operation, ['import', 'seed'], true), 422);
-        $run = app(StartOperation::class)->execute($operation);
+        $run = app(StartOperation::class)->execute($operation, equipmentOnly: $equipmentOnly, activitiesOnly: $activitiesOnly);
         $this->feedback = 'Operación enviada a la cola. El resumen se actualizará automáticamente. Referencia: '.$run->id;
     }
 

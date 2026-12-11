@@ -74,6 +74,21 @@ class ResumableImportTest extends TestCase
         $this->drainImport($run);
     }
 
+    public function test_equipment_scope_skips_unrelated_sources_and_uses_the_existing_queue(): void
+    {
+        $this->clients(1);
+        $this->putSource('C', [['ninox_table' => 'C', 'ninox_id' => '493', 'main_component' => 'APOLLO',
+            'equipment_img' => [], 'signature' => [], 'report_pdf' => []]]);
+        Storage::disk('source')->put('K/DataSanitized/records.jsonl', '{"ninox_table":"K","ninox_id":"1"}'."\ninvalid payload");
+        $run = app(\App\Modules\DataManagement\Operations\StartOperation::class)->execute('import', equipmentOnly: true);
+        app()->call([new \App\Modules\DataManagement\Jobs\RunDataOperation($run->id), 'handle']);
+        $this->assertSame(2, $run->fresh()->context['batch']['total']);
+        $finished = $this->drainImport($run);
+        $this->assertSame(1, $finished->summary['equipment']['created']);
+        $this->assertArrayNotHasKey('services', $finished->summary);
+        $this->assertNotContains('source_invalid', array_column($finished->issues, 'code'));
+    }
+
     public function test_authorization_is_checked_again_between_batches(): void
     {
         $this->clients(); $run = $this->beginImport();

@@ -9,22 +9,26 @@ use Illuminate\Support\Facades\Storage;
 class SourceSnapshot
 {
     public const ENTITIES = ['A' => 'clients', 'B' => 'institutions', 'N' => 'brands', 'O' => 'equipment_models',
-        'C' => 'equipment', 'F' => 'tickets', 'K' => 'services', 'T' => 'field_engineers', 'GB' => 'maintenance_protocols',
+        'C' => 'equipment', 'Q' => 'equipment_components', 'F' => 'tickets', 'K' => 'services', 'T' => 'field_engineers', 'GB' => 'maintenance_protocols',
         'HB' => 'maintenance_protocol_steps', 'QC' => 'equipment_institution_histories', 'RC' => 'equipment_client_histories',
         'D' => 'maintenance_contracts', 'DB' => 'contract_equipment_sources',
-        'LB' => 'activities', 'OE' => 'service_components', 'WB' => 'service_recommendations'];
+        'LB' => 'activities', 'OE' => 'service_components', 'WB' => 'service_recommendations', 'SC' => 'service_signatures', 'AD' => 'service_parts'];
 
-    public function create(DataOperation $run, bool $copyAttachments = true): array
+    public function create(DataOperation $run, bool $copyAttachments = true, ?array $allowedCodes = null, ?array $activityIds = null): array
     {
         $root = realpath(config('data-management.source_root'));
         if (!$root) { throw new OperationException('source_unavailable', 'No se puede leer el origen configurado. Revisa el INI y reinicia la conexión con Iniciar.cmd.'); }
         $groups = []; $issues = []; $mappings = app(MappingStore::class)->read();
         foreach ($this->directories($root) as $directory) {
             $name = basename(dirname($directory));
-            try { $rows = $this->rows($directory); }
+            try { $rows = $this->rows($directory, $allowedCodes); }
             catch (\Throwable) {
                 $issues[] = ['severity' => 'error', 'code' => 'source_invalid', 'entity' => $name, 'message' => 'No se pudo validar el JSON, sus identidades o duplicados. No se cargó esta fuente.'];
                 continue;
+            }
+            if ($activityIds !== null) {
+                $targets = array_fill_keys($activityIds, true);
+                $rows = array_filter($rows, fn ($row) => isset($targets[(string) $row['ninox_id']]));
             }
             if (!$rows) { continue; }
             $code = (string) reset($rows)['ninox_table']; $entity = self::ENTITIES[$code] ?? null;
@@ -39,7 +43,7 @@ class SourceSnapshot
             $groups[$code] = ['name' => $name, 'entity' => $entity, 'directory' => $destination, 'source_directory' => $directory, 'rows' => $rows,
                 'sha256' => hash('sha256', $json)];
         }
-        if (!$groups && !$issues) { throw new OperationException('source_empty', 'No hay registros en carpetas DataSanitized accesibles. Revisa que dir apunte al origen correcto.'); }
+        if ($activityIds === null && !$groups && !$issues && $allowedCodes !== ['K', 'LB', 'OE', 'WB', 'SC', 'AD']) { throw new OperationException('source_empty', 'No hay registros en carpetas DataSanitized accesibles. Revisa que dir apunte al origen correcto.'); }
         return compact('groups', 'issues');
     }
 
@@ -57,7 +61,7 @@ class SourceSnapshot
         sort($result); return $result;
     }
 
-    private function rows(string $directory): array
+    private function rows(string $directory, ?array $allowedCodes): array
     {
         $paths = [];
         foreach (['export/records.jsonl', 'records.jsonl', 'export/records.json', 'records.json'] as $candidate) {
@@ -70,13 +74,27 @@ class SourceSnapshot
                 || filesize($path) > 50 * 1024 * 1024) { throw new \RuntimeException('Origen no admitido.'); }
             if (str_ends_with($path, '.jsonl')) {
                 $input = new \SplFileObject($path);
-                foreach ($input as $line) { if (trim($line) !== '') { $this->add($rows, $table, json_decode($line, true, 64, JSON_THROW_ON_ERROR)); } }
+                foreach ($input as $line) {
+                    if (trim($line) === '') { continue; }
+                    $row = json_decode($line, true, 64, JSON_THROW_ON_ERROR);
+                    if ($this->excluded($row, $table, $allowedCodes)) { return []; }
+                    $this->add($rows, $table, $row);
+                }
             } else {
                 $input = json_decode(file_get_contents($path), true, 64, JSON_THROW_ON_ERROR);
-                foreach (array_is_list($input) ? $input : [$input] as $row) { $this->add($rows, $table, $row); }
+                foreach (array_is_list($input) ? $input : [$input] as $row) {
+                    if ($this->excluded($row, $table, $allowedCodes)) { return []; }
+                    $this->add($rows, $table, $row);
+                }
             }
         }
         return $rows;
+    }
+
+    private function excluded(mixed $row, ?string $table, ?array $allowedCodes): bool
+    {
+        return $allowedCodes !== null && $table === null && is_array($row)
+            && is_string($row['ninox_table'] ?? null) && !in_array($row['ninox_table'], $allowedCodes, true);
     }
 
     private function add(array &$rows, ?string &$table, mixed $row): void

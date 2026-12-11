@@ -77,10 +77,15 @@ abstract class TabbedRecordPage extends RecordEditor
     protected function removeRecord(int $id): void { abort(403, 'Actualiza el estado del registro para conservar su historial.'); }
     public function requestOpenRecordDelete(): void { abort(403, 'Actualiza el estado del registro para conservar su historial.'); }
 
+    protected function relationPermissionModule(string $relation): string
+    {
+        return $relation;
+    }
+
     public function loadEditorRelation(string $relation): void
     {
         abort_unless(in_array($relation, $this->relatedModules(), true), 422);
-        Permissions::authorize($relation);
+        Permissions::authorize($this->relationPermissionModule($relation));
         if (! $this->formOpen || ! $this->finishCurrentRecord() || ! $this->editingId) { return; }
         VisibleRecords::query($this->viewModule())->findOrFail($this->editingId);
         $this->relationLoaded = true; $this->loadedEditorRelations[$relation] = true;

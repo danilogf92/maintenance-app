@@ -24,6 +24,12 @@ class ImportRelations
             }
         }
         app(\App\Modules\Equipment\Import\ConfirmCatalogLinks::class)->execute();
+        return $results + $this->equipmentHistories($groups, $conflicts, $issues);
+    }
+
+    public function equipmentHistories(array $groups, array $conflicts, array &$issues): array
+    {
+        $results = [];
         if (isset($groups['QC'], $groups['RC'])) {
             $links = app(ResolveEquipmentAssignments::class)->execute([
                 'equipment_institution_histories' => $groups['QC']['rows'], 'equipment_client_histories' => $groups['RC']['rows']], $conflicts);

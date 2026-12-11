@@ -16,7 +16,7 @@ class DetailAsset
         }
         $parts = explode('/', $relative);
         $allowedFields = match ($kind) { 'activity_photo' => ['activity_photo','value_2'],
-            'issue_photo' => ['issue_photo','value_4'], 'image' => ['image','value_11'], default => [] };
+            'issue_photo' => ['issue_photo','value_4'], 'image' => ['image','value_11'], 'signature' => ['signature'], default => [] };
         if (($parts[2] ?? '') !== $sourceId || !in_array($parts[1] ?? '', $allowedFields, true)) {
             return ['status' => 'invalid', 'preview' => null, 'issue' => 'file_reference_invalid'];
         }

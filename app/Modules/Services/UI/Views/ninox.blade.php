@@ -21,10 +21,16 @@
   @if($ninoxDetails['engineer'])<p>Ingeniero de servicio verificado: <a href="{{ route('operations.field_engineers',['record'=>$ninoxDetails['engineer']->id]) }}">{{ $ninoxDetails['engineer']->name }}</a></p>@endif
   <p>Técnico: {{ $ninoxDetails['technician_resolved'] ? 'Cuenta vinculada' : 'Cuenta de acceso sin vincular' }}</p>
   @foreach($ninoxDetails['links'] as $label => $ids)
-   <details style="margin-top:12px"><summary>{{ $label }} · {{ count($ids) }} referencias de origen</summary>
-    <p class="record-editor-hint">Pendientes de importar y vincular con su tabla de origen.</p>
-    <p style="overflow-wrap:anywhere">{{ implode(', ', $ids) ?: 'Sin referencias' }}</p>
-   </details>
+   @if(array_key_exists($label, $ninoxDetails['linkedReferences'] ?? []))
+    @php($references = \App\Modules\DataManagement\Support\HistoryValue::references($ids) ?? [])
+    @php($linkedIds = array_intersect($references, $ninoxDetails['linkedReferences'][$label]))
+    @php($pendingIds = array_diff($references, $linkedIds))
+    <details style="margin-top:12px"><summary>{{ $label }} · {{ count($linkedIds) }} vinculadas · {{ count($pendingIds) }} pendientes</summary>
+     @if($linkedIds)<p>Vinculadas: {{ implode(', ', $linkedIds) }}</p>@endif
+     @if($pendingIds)<p>Pendientes: {{ implode(', ', $pendingIds) }}</p>@endif
+     @if(!$references)<p>Sin referencias en el informe de Ninox.</p>@endif
+    </details>
+   @endif
   @endforeach
  </section>
  <section class="record-editor-section">

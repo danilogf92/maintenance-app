@@ -167,11 +167,13 @@ class EquipmentHistoryImportTest extends TestCase
         $this->assertThrows(fn()=>$this->start(),\Illuminate\Validation\ValidationException::class);$this->assertSame('maintenance_contracts',$store->resolve('Centro Asociado'));
         $this->assertDatabaseCount('data_import_runs',0);
     }
-    public function test_warm_equipment_cache_is_refreshed_and_history_is_visible_in_details(): void
+    public function test_warm_equipment_cache_is_refreshed_and_history_is_visible_in_relations(): void
     {
         $query=app(\App\Modules\Equipment\Queries\EquipmentQuery::class);$this->assertNull($query->records('','')->first()->client_id);
         $this->package();$this->execute($this->start());$this->assertSame($this->clientId,$query->records('','')->first()->client_id);
-        $this->get('/operations/equipment?record='.$this->equipment->id)->assertOk()->assertSee('Historial de clientes de equipos')->assertSee('Destino identificado');
+        \Livewire\Livewire::test(\App\Modules\Equipment\UI\EquipmentPage::class)
+            ->call('edit', $this->equipment->id)->call('loadEditorRelation', 'equipment')
+            ->assertSee('Historial de clientes para cobro')->assertSee('Historial de centros médicos');
     }
     public function test_mixed_day_and_timestamp_precision_with_different_destinations_is_ambiguous(): void
     {

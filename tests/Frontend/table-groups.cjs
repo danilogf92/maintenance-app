@@ -4,11 +4,12 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
 const source = fs.readFileSync(path.join(root, 'resources/views/components/record-editor/group-body.blade.php'), 'utf8');
-const expression = source.match(/x-data="([\s\S]*?)"\s+@table-groups/)[1]
+const expression = source.match(/x-data="([\s\S]*?)"\s+@table-groups/)[1].replaceAll('&quot;', '"')
     .replace(/@js\(\$group\['label'\] !== null\)/g, 'true')
-    .replace(/@js\(\$group\['items'\]->pluck\('id'\)->all\(\)\)/g, '[2,8,15]');
+    ;
 const group = vm.runInNewContext('(' + expression + ')');
 const watchers = {};
+group.$el = {querySelector: selector => ['2', '8', '15'].some(id => selector.includes('"' + id + '"')) ? {} : null};
 group.$watch = (name, callback) => { watchers[name] = callback; };
 group.$wire = {formOpen: false, editingId: null};
 group.init();

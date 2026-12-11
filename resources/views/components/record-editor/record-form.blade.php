@@ -1,3 +1,5 @@
+@props(['manualDraft' => false])
+
 <form {{ $attributes->merge(['class' => 'flex h-full min-h-0 flex-col']) }}
     @submit.prevent="queueAutosave(); saveChanges()"
     x-data="{
@@ -49,7 +51,7 @@
         },
         destroy() { clearTimeout(this.saveTimer); }
     }"
-    @input="queueAutosave()"
-    @change="queueAutosave()">
+    @input="if (!@js($manualDraft) || $wire.editingId) queueAutosave()"
+    @change="if (!@js($manualDraft) || $wire.editingId) queueAutosave()">
     {{ $slot }}
 </form>

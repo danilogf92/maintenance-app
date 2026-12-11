@@ -19,6 +19,7 @@ class TicketPage extends TabbedRecordPage
     public string $priority = 'normal';
     public string $status = 'open';
     public string $opened_at = '';
+    public string $due_at = '';
     public string $equipment_id = '';
     public string $technician_id = '';
     public string $equipmentSearch = '';
@@ -39,7 +40,15 @@ class TicketPage extends TabbedRecordPage
             $id = filter_var(request('new_for_equipment'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
             abort_unless($id, 404); VisibleRecords::query('equipment')->findOrFail($id);
             $this->create(); $this->equipment_id = (string) $id;
+        } elseif (request()->boolean('new_ticket') && !request()->filled('record')) {
+            $this->create();
         }
+    }
+
+    protected function finishCurrentRecord(): bool
+    {
+        // Drafts use the Crear ticket action; leaving the editor must not create them.
+        return !$this->editingId || parent::finishCurrentRecord();
     }
 
     protected function viewFields(): array
@@ -80,7 +89,7 @@ class TicketPage extends TabbedRecordPage
     {
         $items = app(TicketQuery::class)->records($this->search, $this->statusFilter);
         $ninox = \App\Modules\Tickets\Queries\NinoxTicketDetails::get($this->formOpen ? $this->editingId : null);
-        return view('tickets::page', array_merge(compact('items'), $this->operationViewsData(), $this->prepareTable($items), TicketEditor::configuration(), [
+        return view('tickets::page', array_merge(compact('items'), $this->operationViewsData(), $this->prepareTable($items), TicketEditor::configuration($this->formOpen && !$this->editingId), [
             'ninoxDetails' => $ninox, 'canManage' => Permissions::allows('tickets', 'manage') && !$ninox, 'canViewServices' => Permissions::allows('services'),
             'equipmentOptions' => $this->formOpen ? TicketOptions::equipment($this->equipmentSearch, $this->equipment_id) : [],
             'requesterOptions' => $this->formOpen ? \App\Modules\Tickets\Queries\RequesterOptions::get($this->equipment_id, $this->editingId) : [],

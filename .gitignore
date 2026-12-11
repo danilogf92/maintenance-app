@@ -23,6 +23,7 @@
 !/data/*.cmd
 !/data/*.ps1
 !/data/scripts/
+/Update/
 
 # Ejecuciones y paquetes de actualización locales
 /.maintenance-updates/

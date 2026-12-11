@@ -1,3 +1,59 @@
+# v11.70.11 · Asesores y ficha editable
+
+- Resolución de referencias de Asesor Comercial con el catálogo Ninox M y selección editable.
+- Ficha de Equipos adaptable en General y Ubicación.
+
+# v11.70.10 · Edición de equipos importados
+
+- General y Ubicación editables con permiso de gestión.
+- Asesor comercial y componente principal seleccionables desde General.
+
+# v11.70.9 · Ficha General del equipo
+
+- Ficha adaptable de consulta con estado del componente principal y asesor comercial.
+
+# v11.70.8 · Estado del componente principal
+
+- General muestra el estado de Q para el único componente principal vinculado al equipo.
+
+# v11.70.7 · General del equipo y formulario de tickets
+
+- Estado y asesor comercial en General, con importación automática de coincidencias verificables.
+- Alta de tickets centrada en los datos principales, con opciones adicionales plegadas.
+
+# v11.70.6 · Ubicación y creación de tickets
+
+- Estado y asesor comercial disponibles desde Ubicación.
+- Formulario de alta de tickets en una sola pantalla con confirmación explícita.
+
+# v11.70.5 · Excel con fotografías
+
+- Fotos incrustadas, encabezado fijo y formato de lectura para el Excel de componentes.
+
+# v11.70.4 · Tabla adaptable y Excel
+
+- Componentes con el estilo del listado de Equipos y disposición adaptable al ancho de la ficha.
+- Descarga Excel por equipo desde la cabecera de la tabla.
+
+# v11.70.3 · Visibilidad de la tabla de componentes
+
+- La tabla de Mantenimiento conserva altura propia incluso si aún no hay componentes vinculados.
+
+# v11.70.2 · Tabla de componentes
+
+- Tabla al inicio de Mantenimiento con columnas visibles, fotos, conteo y referencias pendientes.
+
+# v11.70.1 · Componentes de equipos
+
+- Importación de Q desde Gestión de datos, con vínculo por ID Ninox y fotos verificadas.
+- Tabla de componentes en la pestaña Mantenimiento de la ficha del equipo.
+
+# v11.70.0 · Equipos y relaciones
+
+- Ficha con pestañas Mantenimiento y Relaciones, historial de centros y clientes para cobro con fechas, destinos y referencias pendientes.
+- Componentes y contactos vinculados por equipo, asesor asignable a un usuario activo y empresa prestadora desde la configuración institucional de marca.
+- Carga acotada a equipos, clientes, centros e historiales mediante los lotes y el historial de operaciones existentes.
+
 # v11.69.0 · 25 de octubre de 2026
 
 - Corrección de la superposición de Pasos pendientes: acciones de texto separadas de la navegación por iconos.

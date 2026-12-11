@@ -18,6 +18,33 @@ class ServiceInterfaceTest extends TestCase
     use RefreshDatabase, WorkflowFixture;
     protected function setUp(): void { parent::setUp(); $this->bootWorkflow(); }
 
+    public function test_service_component_details_load_with_service_view_permission(): void
+    {
+        ['service' => $service] = $this->workflow();
+
+        Livewire::test(ServicePage::class)
+            ->call('edit', $service->id)
+            ->call('loadEditorRelation', 'source_details')
+            ->assertSet('loadedEditorRelations.source_details', true)
+            ->assertSee('Componentes de esta atención')
+            ->call('loadEditorRelation', 'invalid_relation')
+            ->assertStatus(422);
+    }
+
+    public function test_related_activities_search_by_result(): void
+    {
+        $fixture = $this->workflow();
+        $activity = $this->saveWorkflow('activities', [
+            'service_id' => $fixture['service']->id, 'description' => 'Verificar conexión', 'result' => 'Conexión restablecida',
+        ]);
+        Livewire::test(RelatedActivities::class, ['serviceId' => $fixture['service']->id])
+            ->assertSee($activity->code)
+            ->assertSee($fixture['activity']->code)
+            ->set('search', 'restablecida')
+            ->assertSee($activity->code)
+            ->assertDontSee($fixture['activity']->code);
+    }
+
     private function report(int $serviceId): TechnicalReport
     {
         $this->seed(\Database\Seeders\ReportTemplatesSeeder::class);
@@ -54,7 +81,7 @@ class ServiceInterfaceTest extends TestCase
         $page = Livewire::test(ServicePage::class)->call('edit', $f['service']->id)->assertSet('loadedEditorRelations', []);
         $page->call('loadEditorRelation', 'activities')->assertSet('loadedEditorRelations.activities', true)
             ->assertDontSee($report->code)->call('loadEditorRelation', 'technical_reports')->assertSet('loadedEditorRelations.technical_reports', true)
-            ->assertSee($report->code)->call('edit', $other['service']->id)->assertSet('loadedEditorRelations', []);
+            ->assertDontSee($report->code)->call('edit', $other['service']->id)->assertSet('loadedEditorRelations', []);
     }
 
     public function test_related_children_scope_parent_and_actor_without_loading_snapshot(): void

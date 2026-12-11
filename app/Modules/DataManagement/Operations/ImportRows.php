@@ -19,8 +19,20 @@ class ImportRows
         if ($reader) { $rows = app($reader)->read($directory.'/records.jsonl'); }
         if (in_array($code, ['N', 'O'], true)) { $rows = app(\App\Modules\Catalogs\Import\CatalogSource::class)->read($directory, $entity); }
         $counts = ['read' => count($rows), 'created' => 0, 'updated' => 0, 'existing' => 0, 'conflict' => 0, 'rejected' => 0, 'pending' => 0]; $issues = []; $metadataCreated = 0;
+        $activityParents = $code === 'LB' ? app(\App\Modules\DataManagement\ServiceDetails\ActivityParents::class)->forRows($rows) : [];
         foreach ($rows as $row) {
-            try { $result = DB::transaction(fn () => $this->one($code, $row, $group, $groups, $actor)); }
+            if ($code === 'LB' && isset($group['target_report_id'])) {
+                $parent = \App\Modules\DataManagement\Support\HistoryValue::single($row['report_id'] ?? $row['value_5'] ?? null)
+                    ?? $activityParents[$row['ninox_id']] ?? null;
+                if ($parent !== $group['target_report_id']) {
+                    $counts['pending']++;
+                    $issues[] = ['severity' => 'warning', 'code' => 'activity_parent_conflict', 'entity' => $entity,
+                        'source_id' => (string) $row['ninox_id'],
+                        'message' => 'La actividad tiene un informe distinto o su referencia es ambigua.'];
+                    continue;
+                }
+            }
+            try { $result = DB::transaction(fn () => $this->one($code, $row, $group, $groups, $actor, $activityParents[$row['ninox_id']] ?? null)); }
             catch (\Throwable $exception) {
                 $counts['rejected']++;
                 $issues[] = ['severity' => 'error', 'code' => 'record_rejected', 'entity' => $entity,
@@ -51,15 +63,16 @@ class ImportRows
         return compact('counts', 'issues', 'metadataCreated');
     }
 
-    private function one(string $code, array $row, array $group, array $groups, int $actor): array|string
+    private function one(string $code, array $row, array $group, array $groups, int $actor, ?string $activityParent): array|string
     {
         return match ($code) {
-            'LB', 'OE', 'WB' => app(\App\Modules\DataManagement\ServiceDetails\ImportServiceDetail::class)->execute($code, $row, $group['source_directory'] ?? $group['directory'], $actor),
+            'LB', 'OE', 'WB', 'SC', 'AD' => app(\App\Modules\DataManagement\ServiceDetails\ImportServiceDetail::class)->execute($code, $row, $group['source_directory'] ?? $group['directory'], $actor, $activityParent),
             'A', 'B' => app(CatalogRecord::class)->execute($group['entity'], $row),
             'D' => app(ContractRecord::class)->execute($row, $actor),
             'DB' => app(ContractEquipmentRecord::class)->execute($row),
             'QC', 'RC' => app(EquipmentHistoryRecord::class)->execute($group['entity'], $row),
             'C' => app(\App\Modules\Equipment\Import\ImportEquipment::class)->execute($row),
+            'Q' => app(\App\Modules\Equipment\Import\ImportEquipmentComponent::class)->execute($row, $group['source_directory'] ?? $group['directory']),
             'F' => app(\App\Modules\Tickets\Import\ImportTicket::class)->execute($row),
             'T' => app(\App\Modules\FieldEngineers\Import\ImportEngineer::class)->execute($row),
             'N', 'O' => app(\App\Modules\Catalogs\Import\ImportCatalogRecord::class)->execute($group['entity'], $row,

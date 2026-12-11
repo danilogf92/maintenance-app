@@ -12,7 +12,16 @@ class FinishImport
     {
         $groups = app(SnapshotReader::class)->groups(app(SnapshotReader::class)->manifest($run->id));
         $context = $run->context; $issues = $run->issues;
-        $context['relations'] = app(ImportRelations::class)->execute($groups, $context['import_conflicts'] ?? [], $issues);
+        $relations = app(ImportRelations::class);
+        $conflicts = $context['import_conflicts'] ?? [];
+        $context['relations'] = match (true) {
+            (bool) ($context['activities_only'] ?? false) => isset($groups['K'])
+                ? app(\App\Modules\Tickets\Import\LinkNinoxServices::class)->execute()
+                    + app(\App\Modules\FieldEngineers\Import\LinkEngineerServices::class)->execute()
+                : [],
+            (bool) ($context['equipment_only'] ?? false) => $relations->equipmentHistories($groups, $conflicts, $issues),
+            default => $relations->execute($groups, $conflicts, $issues),
+        };
         $context['files'] = ['available_documents' => DB::table('service_documents')->where('status', 'ready')->count(),
             'missing_documents' => DB::table('service_documents')->where('status', 'missing')->count(),
             'invalid_documents' => DB::table('service_documents')->where('status', 'invalid')->count(),

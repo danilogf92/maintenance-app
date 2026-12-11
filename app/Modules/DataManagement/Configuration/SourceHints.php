@@ -6,6 +6,7 @@ class SourceHints
     {
         $id = count($source['source_table_ids']) === 1 ? $source['source_table_ids'][0] : '';
         return match ($id) {
+            'Q' => ['target' => 'equipment_components', 'note' => 'Carga vinculada por related_equipment. Comprueba las fotos y los pendientes en el resultado de la operación.'],
             'QC' => ['target' => 'equipment_institution_histories', 'note' => 'Centros asociados: centers → institución, equipment → equipo, assigned_date → fecha. La carga conserva el historial y valida la asignación actual.'],
             'RC' => ['target' => 'equipment_client_histories', 'note' => 'Clientes asociados: clients → cliente, equipments → equipo, assignation_datr → fecha. La carga conserva el historial y valida la asignación actual.'],
             'A' => ['target' => 'clients', 'note' => 'Nombre comercial → name; RUC → tax_id; correo de facturación → email. Carga disponible en Carga de datos; ubicaciones y contactos se revisan por separado.'],

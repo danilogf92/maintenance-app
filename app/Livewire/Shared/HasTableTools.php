@@ -20,6 +20,36 @@ trait HasTableTools
     #[Locked]
     public string $tableGroup = '';
 
+    #[Locked]
+    public array $tableBlockSizes = [];
+
+    #[Locked]
+    public string $tableResultKey = '';
+
+    #[Locked]
+    public bool $printFullTable = false;
+
+    private const TABLE_BLOCK_SIZE = 40;
+
+    public function loadTableBlock(string $key, int $shown): void
+    {
+        abort_unless(preg_match('/^[a-f0-9]{64}$/D', $key) && $shown >= 0, 422);
+        $current = $this->tableBlockSizes[$key] ?? self::TABLE_BLOCK_SIZE;
+        if ($shown === $current) {
+            $this->tableBlockSizes[$key] = $current + self::TABLE_BLOCK_SIZE;
+        }
+    }
+
+    public function setFullTableForPrint(bool $full): void
+    {
+        $this->printFullTable = $full;
+    }
+
+    protected function tableBlock(string $key, Collection $items): Collection
+    {
+        return $this->printFullTable ? $items : $items->take($this->tableBlockSizes[$key] ?? self::TABLE_BLOCK_SIZE);
+    }
+
     abstract protected function tableColumns(): array;
 
     protected function loadTableSettings(array $settings): void
@@ -83,6 +113,29 @@ trait HasTableTools
 
     protected function prepareTable(Collection $records): array
     {
-        return app(RecordTable::class)->prepare($records, $this->tableColumns(), $this->tableSettings());
+        $settings = $this->tableSettings();
+        $key = hash('sha256', serialize([$this->currentViewId, $this->search, $settings]));
+        if ($key !== $this->tableResultKey) {
+            $this->tableResultKey = $key;
+            $this->tableBlockSizes = [];
+        }
+
+        $table = app(RecordTable::class)->prepare($records, $this->tableColumns(), $settings);
+        $ids = $table['items']->pluck('id')->values();
+        $index = $ids->search($this->editingId);
+        $table['tableNavigation'] = [
+            'first' => $ids->first(),
+            'last' => $ids->last(),
+            'next' => $index === false ? $ids->first() : $ids->get($index + 1),
+            'previous' => $index === false ? $ids->last() : $ids->get($index - 1),
+        ];
+
+        foreach ($table['tableGroups'] as &$group) {
+            $group['blockKey'] = hash('sha256', serialize([$key, $group['key']]));
+            $group['total'] = $group['items']->count();
+            $group['visibleItems'] = $this->tableBlock($group['blockKey'], $group['items']);
+        }
+
+        return $table;
     }
 }

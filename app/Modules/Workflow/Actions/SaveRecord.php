@@ -18,10 +18,11 @@ class SaveRecord
     public function execute(string $module, array $input, ?int $id = null): Model
     {
         Permissions::authorize($module, 'manage');
-        if ($module === 'equipment' && $id && VisibleRecords::query('equipment')->findOrFail($id)->receivedSource()->exists()) {
-            throw ValidationException::withMessages(['equipment_id'=>'Equipo recibido en consulta. Primero deben verificarse sus relaciones; los valores originales están en Detalles.']);
-        }
         $rules = Modules::configuration($module, 'Rules')::make();
+        if ($module === 'equipment' && $id) {
+            $rules['client_id'] = 'nullable|integer|exists:clients,id';
+            $rules['institution_id'] = 'nullable|integer|exists:institutions,id';
+        }
         $data = Validator::make($input, ['lock_version' => 'required|integer|min:0', ...$rules])->validate();
 
         $this->protectImported($module, $data, $id);

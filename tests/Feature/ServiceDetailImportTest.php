@@ -52,6 +52,20 @@ class ServiceDetailImportTest extends TestCase
         $this->assertStringNotContainsString('Recomendación original', $payload);
     }
 
+    public function test_activities_only_import_links_to_the_existing_report(): void
+    {
+        $fixture = $this->parentService();
+        $this->details();
+        $run = app(\App\Modules\DataManagement\Operations\StartOperation::class)->execute('import', activitiesOnly: true);
+        app()->call([new \App\Modules\DataManagement\Jobs\RunDataOperation($run->id), 'handle']);
+        $finished = $this->drainImport($run);
+
+        $this->assertSame(1, $finished->summary['activities']['created']);
+        $this->assertDatabaseHas('activities', ['code' => 'NX-LB-1', 'service_id' => $fixture['service']->id]);
+        $this->assertDatabaseCount('service_components', 0);
+        $this->assertDatabaseCount('service_recommendations', 0);
+    }
+
     public function test_repeating_import_has_no_duplicates_and_preserves_local_edits(): void
     {
         $this->parentService(); $this->details(); $this->drainImport($this->beginImport());

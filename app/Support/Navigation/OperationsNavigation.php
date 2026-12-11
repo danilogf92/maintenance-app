@@ -41,7 +41,7 @@ class OperationsNavigation
             'clients-contacts' => ['Clientes y contactos', 'briefcase', ['clients', 'institutions', 'contacts']],
             'equipment-catalogs' => ['Equipos y catálogos', 'cpu', ['equipment', 'manufacturers', 'brands', 'equipment_models']],
             'contracts-planning' => ['Contratos y planificación', 'calendar', ['contracts', 'maintenance_plans', 'maintenance_calendar']],
-            'technical-service' => ['Servicio técnico', 'wrench', ['tickets', 'services', 'maintenance_protocols', 'activities', 'technical_reports', 'field_engineers']],
+            'technical-service' => ['Servicio técnico', 'wrench', ['tickets', 'services', 'maintenance_protocols', 'activities', 'field_engineers']],
             'administration-data' => ['Administración y datos', 'settings', ['users', 'report_templates', 'data-review']],
         ];
         $groups = [];

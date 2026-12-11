@@ -7,8 +7,8 @@ class Tabs
     public static function definitions(): array
     {
         return ['general' => ['label' => 'General', 'view' => 'tickets::history-notice', 'icon' => 'ticket', 'sections' => [
-            ['title' => 'Datos del ticket', 'fields' => ['subject', 'description', 'priority', 'status', 'opened_at'],
-                'widths' => ['subject' => 'full', 'description' => 'full', 'opened_at' => 'full']]]],
+            ['title' => 'Datos del ticket', 'fields' => ['subject', 'description', 'priority', 'status', 'opened_at', 'due_at'],
+                'widths' => ['subject' => 'full', 'description' => 'full']]]],
             'assignment' => ['label' => 'Asignación', 'icon' => 'user', 'sections' => [
                 ['title' => 'Equipo y responsable', 'fields' => ['equipment_id', 'technician_id'], 'columns' => 1]]],
             'origin' => ['label' => 'Origen', 'icon' => 'info', 'sections' => [

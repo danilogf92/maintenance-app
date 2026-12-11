@@ -15,9 +15,15 @@ class ValidateRelations
             'services' => ['ticket_id' => 'tickets'], 'activities' => ['service_id' => 'services'],
             'technical_reports' => ['service_id' => 'services']];
         foreach ($relations[$module] ?? [] as $field => $parent) {
+            if ($module === 'equipment' && $old && (string) $old->$field === (string) ($data[$field] ?? null)) {
+                continue;
+            }
+            if ($module === 'equipment' && empty($data[$field])) {
+                continue;
+            }
             VisibleRecords::query($parent)->findOrFail($data[$field]);
         }
-        if ($module === 'equipment' && ! $old && ! VisibleRecords::query('clients')->findOrFail($data['client_id'])->active) {
+        if ($module === 'equipment' && !empty($data['client_id']) && (int) $old?->client_id !== (int) $data['client_id'] && ! VisibleRecords::query('clients')->findOrFail($data['client_id'])->active) {
             throw ValidationException::withMessages(['client_id' => 'El cliente está inactivo.']);
         }
         if ($module === 'tickets' && (! $old || (int) $old->technician_id !== (int) $data['technician_id']) && ! array_key_exists($data['technician_id'], FormFields::technicians())) {
@@ -25,6 +31,15 @@ class ValidateRelations
         }
         if ($module === 'tickets') { $data = app(\App\Modules\Tickets\Actions\TicketOriginValues::class)->execute($data, $old); }
         if ($module === 'equipment') { $data = app(\App\Modules\Catalogs\Actions\EquipmentCatalogValues::class)->execute($data, $old); }
+        if ($module === 'equipment' && !empty($data['principal_component_id'])
+            && (!$old || !$old->components()->whereKey($data['principal_component_id'])->exists())) {
+            throw ValidationException::withMessages(['principal_component_id' => 'Selecciona un componente de este equipo.']);
+        }
+        if ($module === 'equipment' && !empty($data['sales_advisor_id'])
+            && (int) $old?->sales_advisor_id !== (int) $data['sales_advisor_id']
+            && !\App\Models\User::whereKey($data['sales_advisor_id'])->where('is_active', true)->exists()) {
+            throw ValidationException::withMessages(['sales_advisor_id' => 'Selecciona un asesor activo.']);
+        }
         $this->protectHistory($module, $data, $old);
         if ($module === 'services') {
             $ticket = VisibleRecords::query('tickets')->findOrFail($data['ticket_id']);
@@ -38,7 +53,6 @@ class ValidateRelations
     {
         if (! $old) { return; }
         $protected = match ($module) {
-            'equipment' => ($old->tickets()->exists() || \App\Modules\MaintenancePlans\Models\MaintenancePlan::where('equipment_id', $old->id)->exists()) ? ['client_id', 'institution_id'] : [],
             'tickets' => $old->services()->exists() ? ['equipment_id', 'technician_id'] : [],
             'activities' => $old->protocol_application_id ? ['service_id'] : [],
             'services' => ($old->activities()->exists() || $old->reports()->exists()) ? ['ticket_id'] : [],
